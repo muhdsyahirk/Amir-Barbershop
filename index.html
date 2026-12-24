@@ -129,45 +129,45 @@
 
       <!-- CUTS -->
       <section class="cuts wrap" id="cuts">
-        <div class="head">
+        <div class="head" data-reveal>
           <h2>Point at the one you want</h2>
           <p>Tap a photo and it goes straight into your booking message.</p>
         </div>
 
         <ul class="cuts-grid">
-          <li class="wide">
+          <li class="wide" data-reveal>
             <a href="#book" data-style="Mullet">
-              <img src="./img/cut-mullet.webp" width="960" height="759" loading="lazy" alt="Layered mullet with length at the back, seen from behind" />
+              <span class="cut-photo"><img src="./img/cut-mullet.webp" width="960" height="759" loading="lazy" alt="Layered mullet with length at the back, seen from behind" /></span>
               <span class="cut-name">Mullet</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
-          <li>
+          <li data-reveal>
             <a href="#book" data-style="Mid fade">
-              <img src="./img/cut-mid-fade.webp" width="660" height="920" loading="lazy" alt="Mid fade with a textured top and sharp hairline" />
+              <span class="cut-photo"><img src="./img/cut-mid-fade.webp" width="660" height="920" loading="lazy" alt="Mid fade with a textured top and sharp hairline" /></span>
               <span class="cut-name">Mid fade</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
-          <li>
+          <li data-reveal>
             <a href="#book" data-style="Hair tattoo">
-              <img src="./img/cut-hair-tattoo.webp" width="660" height="892" loading="lazy" alt="Curved line design shaved into the back of the neckline" />
+              <span class="cut-photo"><img src="./img/cut-hair-tattoo.webp" width="660" height="892" loading="lazy" alt="Curved line design shaved into the back of the neckline" /></span>
               <span class="cut-name">Hair tattoo</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
-          <li>
+          <li data-reveal>
             <a href="#book" data-style="High fade">
-              <img src="./img/cut-high-fade.webp" width="660" height="917" loading="lazy" alt="High fade with a short cropped top, side view" />
+              <span class="cut-photo"><img src="./img/cut-high-fade.webp" width="660" height="917" loading="lazy" alt="High fade with a short cropped top, side view" /></span>
               <span class="cut-name">High fade</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
-          <li>
+          <li data-reveal>
             <a href="#book" data-style="Taper fade">
-              <img style="object-position: 12% 25%" src="./img/cut-taper-fade.webp" width="660" height="835" loading="lazy" alt="Taper fade around the ear and neckline, seen from behind" />
+              <span class="cut-photo"><img style="object-position: 12% 25%" src="./img/cut-taper-fade.webp" width="660" height="835" loading="lazy" alt="Taper fade around the ear and neckline, seen from behind" /></span>
               <span class="cut-name">Taper fade</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
-          <li class="wide">
+          <li class="wide" data-reveal>
             <a href="#book" data-style="High fade with a sharp line-up">
-              <img src="./img/cut-high-fade-2.webp" width="960" height="759" loading="lazy" alt="Short high fade with a crisp, squared-off hairline" />
+              <span class="cut-photo"><img src="./img/cut-high-fade-2.webp" width="960" height="759" loading="lazy" alt="Short high fade with a crisp, squared-off hairline" /></span>
               <span class="cut-name">High fade, sharp line-up</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
@@ -176,7 +176,7 @@
 
       <!-- BARBER -->
       <section class="barber" id="barber">
-        <div class="barber-copy">
+        <div class="barber-copy" data-reveal>
           <h2>Meet <br />Yusri Amir</h2>
           <p class="lead">The only Bandar Tun Razak barber you'll ever need.</p>
           <ul class="contacts">
@@ -189,33 +189,34 @@
             </li>
           </ul>
         </div>
-        <img
-          class="barber-photo"
-          src="./img/amir-portrait.webp"
-          width="680"
-          height="1086"
-          loading="lazy"
-          alt="Yusri Amir in a grey blazer, arms crossed, looking at the camera"
-        />
+        <div class="barber-photo" data-reveal>
+          <img
+            src="./img/amir-portrait.webp"
+            width="680"
+            height="1086"
+            loading="lazy"
+            alt="Yusri Amir in a grey blazer, arms crossed, looking at the camera"
+          />
+        </div>
       </section>
 
       <!-- PRICES + BOOKING -->
       <section class="prices wrap" id="prices">
-        <div class="head">
+        <div class="head" data-reveal>
           <h2>Pick a cut, pick a time</h2>
           <p>Affordable haircuts, without compromising on style or quality.</p>
         </div>
 
         <form class="booking" id="booking">
-          <fieldset class="board">
-            <legend>Price list</legend>
+          <div class="board" id="board" data-reveal role="radiogroup" aria-labelledby="board-title">
+            <h3 id="board-title">Price list</h3>
             <label><input type="radio" name="service" value="Adult" data-price="20" data-say="an adult haircut" checked /><span>Adult</span><b>RM20</b></label>
             <label><input type="radio" name="service" value="Secondary school" data-price="15" data-say="a secondary school haircut" /><span>Secondary school</span><b>RM15</b></label>
             <label><input type="radio" name="service" value="Primary school" data-price="12" data-say="a primary school haircut" /><span>Primary school</span><b>RM12</b></label>
             <label><input type="radio" name="service" value="Kid" data-price="10" data-say="a kid's haircut" /><span>Kid</span><b>RM10</b></label>
             <label><input type="radio" name="service" value="Haircut and wash" data-price="25" data-say="a haircut and wash" /><span>Haircut and wash</span><b>RM25</b></label>
             <label><input type="radio" name="service" value="Wash" data-price="10" data-say="a wash" /><span>Wash only</span><b>RM10</b></label>
-          </fieldset>
+          </div>
 
           <div class="slot" id="book">
             <!-- Days and times are filled in by script.js; without it, the WhatsApp button still works -->
@@ -254,7 +255,7 @@
 
       <!-- FIND US -->
       <section class="find" id="find-us">
-        <div class="find-copy">
+        <div class="find-copy" data-reveal>
           <h2>Above 99 Speedmart</h2>
           <address>
             16A, Block 3, Jalan Jujur 2,<br />
@@ -277,7 +278,7 @@
         <div class="find-map">
           <iframe
             title="Map showing Amir Barbershop on Jalan Jujur 2"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d249.00178021913428!2d101.72109321656723!3d3.0870720495030675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc35003c3d90f5%3A0x1513e509517ec87a!2sAmir%20Barbershop!5e0!3m2!1sen!2smy!4v1765102914973!5m2!1sen!2smy"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d996.0!2d101.72109321656723!3d3.0870720495030675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc35003c3d90f5%3A0x1513e509517ec87a!2sAmir%20Barbershop!5e0!3m2!1sen!2smy!4v1765102914973!5m2!1sen!2smy"
             allowfullscreen
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"

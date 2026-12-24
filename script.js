@@ -41,6 +41,25 @@ showStatus();
 setInterval(showStatus, 30 * 1000);
 $("year").textContent = shopNow().getUTCFullYear();
 
+// ---------- MOTION ----------
+// The animations themselves are in style.css. Blocks marked data-reveal play once, when scrolled into view.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+if ("IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return; // still further down
+        entry.target.classList.add("in");
+        reveal.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -12% 0px" },
+  );
+  document.documentElement.classList.add("motion");
+  document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
+}
+
 // ---------- BOOKING ----------
 const form = $("booking");
 const timeSelect = $("time");
@@ -88,6 +107,17 @@ function buildTimes() {
   if (options.some((o) => o.value === keep)) timeSelect.value = keep;
 }
 
+// White bar behind the picked price; it slides when the pick changes
+const board = $("board");
+const pick = document.createElement("div");
+pick.className = "board-pick";
+
+function movePick() {
+  const row = board.querySelector(":checked").closest("label");
+  pick.style.transform = `translateY(${row.offsetTop}px)`;
+  pick.style.height = `${row.offsetHeight}px`;
+}
+
 function updateMessage() {
   const service = form.querySelector("[name=service]:checked");
   const style = service.value === "Wash" ? "" : pickedStyle; // a wash has no style
@@ -101,7 +131,10 @@ function updateMessage() {
     (style ? ` Style: ${style.toLowerCase()}.` : "") +
     " Is that time free?";
 
+  movePick();
+  if ($("message").textContent === message) return;
   $("message").textContent = message;
+  if (!calm.matches) $("message").animate({ transform: ["scale(0.97)", "scale(1.015)", "none"] }, 280);
   $("send").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
 }
 
@@ -109,6 +142,10 @@ buildDays();
 buildTimes();
 updateMessage();
 $("slot-fields").hidden = false;
+
+board.prepend(pick);
+const rowSizes = new ResizeObserver(movePick); // text size or screen width changed
+[...board.children].forEach((el) => el !== pick && rowSizes.observe(el));
 
 form.addEventListener("change", (event) => {
   if (event.target.name === "day") buildTimes();
