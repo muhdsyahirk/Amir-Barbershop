@@ -8,7 +8,6 @@
   --red-deep: #b01522;
   --blue: #2531c4;
   --blue-deep: #1a2394;
-  --live: #4aff94; /* "open now" light */
   --grey: #5b5d66; /* secondary text on white */
   --line: #d9dae0;
 
@@ -292,17 +291,21 @@ h1 {
   border: 2px solid #aab0f0;
   border-radius: 50%;
 }
-/* open: a glowing green light that sends out rings. closed: a plain empty circle */
+/* open: a glowing white light that sends out rings. closed: a still red one */
+.is-closed .status-dot {
+  border-color: #ff4a55; /* brighter than --red, which is too dark to see on the blue */
+  background: #ff4a55;
+}
 .is-open .status-dot {
-  border-color: var(--live);
-  background: var(--live);
-  box-shadow: 0 0 14px 3px rgb(74 255 148 / 0.65);
+  border-color: var(--white);
+  background: var(--white);
+  box-shadow: 0 0 14px 3px rgb(255 255 255 / 0.6);
 }
 .is-open .status-dot::after {
   content: "";
   position: absolute;
   inset: -2px;
-  border: 2px solid var(--live);
+  border: 2px solid var(--white);
   border-radius: 50%;
   opacity: 0;
 }
@@ -881,6 +884,15 @@ address {
   .hero-photo img {
     animation: settle 1.8s var(--ease) backwards;
   }
+  /* with a mouse: the photo drifts towards the cursor. script.js sets --x and --y from -1 to 1.
+     The slight zoom gives it room to move, so keep the drift (%) under half of the zoom. */
+  @media (hover: hover) and (pointer: fine) {
+    .hero-photo img {
+      scale: 1.07;
+      translate: calc(var(--x, 0) * 3%) calc(var(--y, 0) * 3%);
+      transition: translate 0.9s var(--ease);
+    }
+  }
   .hero-copy > * {
     animation: rise 0.8s var(--ease) backwards;
   }
@@ -966,7 +978,7 @@ address {
 
 @keyframes glow {
   50% {
-    box-shadow: 0 0 6px 1px rgb(74 255 148 / 0.35);
+    box-shadow: 0 0 6px 1px rgb(255 255 255 / 0.3);
   }
 }
 @keyframes ring {

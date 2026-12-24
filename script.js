@@ -33,7 +33,8 @@ function shopStatus(now) {
 
 function showStatus() {
   const { open, text } = shopStatus(shopNow());
-  document.body.classList.toggle("is-open", open); // fills in the dot beside the status
+  document.body.classList.toggle("is-open", open); // dot beside the status: white and glowing
+  document.body.classList.toggle("is-closed", !open); // or still and red
   if ($("status-text").textContent !== text) $("status-text").textContent = text;
 }
 
@@ -59,6 +60,19 @@ if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("motion");
   document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
 }
+
+// The shop photo drifts a little towards the mouse (touch screens have no cursor to follow)
+const hero = $("top");
+const drift = (x, y) => {
+  hero.style.setProperty("--x", x.toFixed(3));
+  hero.style.setProperty("--y", y.toFixed(3));
+};
+hero.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse") return;
+  const box = hero.getBoundingClientRect();
+  drift(((event.clientX - box.left) / box.width) * 2 - 1, ((event.clientY - box.top) / box.height) * 2 - 1);
+});
+hero.addEventListener("pointerleave", () => drift(0, 0));
 
 // ---------- BOOKING ----------
 const form = $("booking");
