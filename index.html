@@ -2,407 +2,306 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amir Barbershop</title>
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amir Barbershop | Kedai gunting rambut, Bandar Tun Razak</title>
     <meta
       name="description"
-      content="Amir Barbershop is your underrated kedai gunting rambut offering clean cuts, fresh fades, and affordable prices. Walk-ins welcome or book via call or WhatsApp."
+      content="Clean cuts and fresh fades in Bandar Tun Razak, Kuala Lumpur. Adults RM20, kids RM10. Open every day, 3pm to 11pm. Walk in or book on WhatsApp."
     />
-    <meta
-      name="keywords"
-      content="Amir Barbershop, barber shop, hair saloon, haircut, kedai gunting rambut di Bandar Tun Razak"
-    />
-    <meta
-      property="og:title"
-      content="Amir Barbershop | Your Underrated Kedai Gunting Rambut"
-    />
+    <link rel="canonical" href="https://muhdsyahirk.github.io/Amir-Barbershop/" />
+    <meta name="theme-color" content="#0b0b0d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://muhdsyahirk.github.io/Amir-Barbershop/" />
+    <meta property="og:title" content="Amir Barbershop | Your underrated kedai gunting rambut" />
     <meta
       property="og:description"
-      content="Clean cuts, fresh fades, affordable prices. Walk in or book by call or WhatsApp."
+      content="Clean cuts, fresh fades, affordable prices. Walk in, or book by call or WhatsApp."
     />
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://muhdsyahirk.github.io/Amir-Barbershop/img/share.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="./img/favicon_io/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="./img/favicon_io/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="./img/favicon_io/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="./img/favicon_io/apple-touch-icon.png" />
+    <link rel="manifest" href="./img/favicon_io/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
-    <script
-      src="https://kit.fontawesome.com/ec08b82533.js"
-      crossorigin="anonymous"
-    ></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HairSalon",
+        "name": "Amir Barbershop",
+        "url": "https://muhdsyahirk.github.io/Amir-Barbershop/",
+        "image": "https://muhdsyahirk.github.io/Amir-Barbershop/img/share.jpg",
+        "telephone": "+60146167360",
+        "priceRange": "RM10 - RM25",
+        "currenciesAccepted": "MYR",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "16A, Block 3, Jalan Jujur 2, Bandar Tun Razak",
+          "postalCode": "56000",
+          "addressLocality": "Kuala Lumpur",
+          "addressCountry": "MY"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 3.0869917,
+          "longitude": 101.7210731
+        },
+        "hasMap": "https://maps.app.goo.gl/5VDMmQ9rUS5ShXoH7",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "15:00",
+          "closes": "23:00"
+        },
+        "sameAs": ["https://www.instagram.com/amirr_barbershop/"]
+      }
+    </script>
   </head>
+
   <body>
-    <!-- LOADER -->
-    <div id="loader">
-      <div class="loader"></div>
-    </div>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- NAV -->
-    <nav>
-      <div class="nav-container">
-        <div class="nav-img">
-          <a href="#home"
-            ><img
-              src="./img/Amir-Barbershop-logo-trans.png"
-              alt="Amir Barbershop"
-          /></a>
-        </div>
-        <a class="nav-burger"><i class="fa-solid fa-bars"></i></a>
-        <ul class="nav-item">
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#location">Location</a></li>
-          <li><a href="#barber">Barber</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-        </ul>
-      </div>
-    </nav>
+    <!-- HEADER -->
+    <header class="bar">
+      <a class="bar-logo" href="#top">
+        <img src="./img/logo.webp" width="824" height="185" alt="Amir Barbershop, back to top" />
+      </a>
+      <button class="bar-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">
+        Menu
+      </button>
+      <nav class="bar-nav" id="menu" aria-label="Main">
+        <a href="#cuts">Cuts</a>
+        <a href="#barber">Barber</a>
+        <a href="#prices">Prices</a>
+        <a href="#find-us">Find us</a>
+        <a class="btn btn-white btn-small" href="#prices">Book a slot</a>
+      </nav>
+    </header>
 
-    <!-- SECTION HOME -->
-    <section id="home" class="home">
-      <div class="home-in sect-in">
-        <div class="home-in-logo">
-          <img
-            src="./img/Amir-Barbershop-logo.png"
-            alt="Amir Barbershop Logo"
-          />
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="hero-bg">
+          <picture class="hero-photo">
+            <source media="(max-width: 820px)" srcset="./img/shop-wide.webp" />
+            <img
+              src="./img/shop-tall.webp"
+              width="1000"
+              height="1099"
+              fetchpriority="high"
+              alt="Inside the shop: two black barber chairs facing tall framed mirrors on a wooden floor"
+            />
+          </picture>
         </div>
-        <div class="home-in-quote">
-          <h1 data-scroll-class="scroll-shadow">
-            Your underrated kedai gunting rambut. Clean cuts, fresh fades,
-            affordable prices. Walk in or book via call or WhatsApp.
-          </h1>
-        </div>
-        <div class="home-in-op">
-          <p>Operating Hours</p>
-          <p>Everyday: <span class="text-highlight">2pm - 11pm</span></p>
-          <p>Closed on Friday</p>
-        </div>
-      </div>
-    </section>
 
-    <!-- SECTION PRICING -->
-    <section id="pricing" class="pricing">
-      <div class="pricing-in sect-in">
-        <div class="pricing-in-content-left">
-          <div class="pricing-in-content-left-title">
-            <p>
-              <span class="title-highlight title-highlight-right">PRICE </span
-              ><br />
-              <span class="title-highlight title-highlight-right">LIST</span>
-            </p>
-          </div>
-          <div class="pricing-in-content-left-desc">
-            <div class="pricing-in-content-left-desc-empty"></div>
-            <div class="pricing-in-content-left-desc-dash"></div>
-            <div class="pricing-in-content-left-desc-text">
-              <p>
-                We offer <span class="text-highlight">affordable</span> haircuts
-                without<br />
-                compromising on
-                <span class="text-highlight">style or quality.</span>
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="pricing-in-content-right" data-scroll-class="scroll-simple">
-          <table class="pricing-in-table">
-            <thead class="haircut">
-              <tr>
-                <th colspan="2">Haircut</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Adult</td>
-                <td>20</td>
-              </tr>
-              <tr>
-                <td>Secondary School</td>
-                <td>15</td>
-              </tr>
-              <tr>
-                <td>Primary School</td>
-                <td>12</td>
-              </tr>
-              <tr>
-                <td>Kid</td>
-                <td>10</td>
-              </tr>
-              <tr>
-                <td>Haircut & Wash</td>
-                <td>25</td>
-              </tr>
-              <tr>
-                <td>Wash</td>
-                <td>10</td>
-              </tr>
-              <tr>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <td colspan="2" class="pricing-last">
-                  <p>All prices in Malaysian Ringgit (RM)</p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION LOCATION -->
-    <section id="location" class="location">
-      <div class="location-in sect-in">
-        <div class="location-in-title">
-          <p><span class="title-highlight">LOCATE US AT</span></p>
-        </div>
-        <div class="location-in-address">
-          <p>
-            16A, Block 3, Jalan Jujur 2, Bandar Tun Razak, 56000 <br />Kuala
-            Lumpur, WPKL
+        <div class="hero-copy">
+          <p class="status" id="status" role="status">
+            <span class="status-dot"></span>
+            <span id="status-text">Open every day, 3pm to 11pm</span>
           </p>
+          <h1>Your underrated <span lang="ms">kedai gunting rambut.</span></h1>
+          <p class="hero-sub">
+            Clean cuts and fresh fades. RM20 for adults, RM10 for kids. Walk in, or book by call or
+            WhatsApp.
+          </p>
+          <div class="actions">
+            <a class="btn btn-white" href="#prices">Book a slot</a>
+            <a class="btn btn-line" href="#find-us">Get directions</a>
+          </div>
         </div>
-        <div class="location-in-extra-info">
-          <p>(Above 99 Speedmart)</p>
+      </section>
+
+      <!-- CUTS -->
+      <section class="cuts wrap" id="cuts">
+        <div class="head">
+          <h2>Point at the one you want</h2>
+          <p>Tap a photo and it goes straight into your booking message.</p>
         </div>
-        <div class="location-in-link">
-          <ul>
+
+        <ul class="cuts-grid">
+          <li class="wide">
+            <a href="#book" data-style="Mullet">
+              <img src="./img/cut-mullet.webp" width="960" height="759" loading="lazy" alt="Layered mullet with length at the back, seen from behind" />
+              <span class="cut-name">Mullet</span><span class="cut-ask">Ask for this</span>
+            </a>
+          </li>
+          <li>
+            <a href="#book" data-style="Mid fade">
+              <img src="./img/cut-mid-fade.webp" width="660" height="920" loading="lazy" alt="Mid fade with a textured top and sharp hairline" />
+              <span class="cut-name">Mid fade</span><span class="cut-ask">Ask for this</span>
+            </a>
+          </li>
+          <li>
+            <a href="#book" data-style="Hair tattoo">
+              <img src="./img/cut-hair-tattoo.webp" width="660" height="892" loading="lazy" alt="Curved line design shaved into the back of the neckline" />
+              <span class="cut-name">Hair tattoo</span><span class="cut-ask">Ask for this</span>
+            </a>
+          </li>
+          <li>
+            <a href="#book" data-style="High fade">
+              <img src="./img/cut-high-fade.webp" width="660" height="917" loading="lazy" alt="High fade with a short cropped top, side view" />
+              <span class="cut-name">High fade</span><span class="cut-ask">Ask for this</span>
+            </a>
+          </li>
+          <li>
+            <a href="#book" data-style="Taper fade">
+              <img style="object-position: 12% 25%" src="./img/cut-taper-fade.webp" width="660" height="835" loading="lazy" alt="Taper fade around the ear and neckline, seen from behind" />
+              <span class="cut-name">Taper fade</span><span class="cut-ask">Ask for this</span>
+            </a>
+          </li>
+          <li class="wide">
+            <a href="#book" data-style="High fade with a sharp line-up">
+              <img src="./img/cut-high-fade-2.webp" width="960" height="759" loading="lazy" alt="Short high fade with a crisp, squared-off hairline" />
+              <span class="cut-name">High fade, sharp line-up</span><span class="cut-ask">Ask for this</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- BARBER -->
+      <section class="barber" id="barber">
+        <div class="barber-copy">
+          <h2>Meet <br />Yusri Amir</h2>
+          <p class="lead">The only Bandar Tun Razak barber you'll ever need.</p>
+          <ul class="contacts">
+            <li><a href="tel:+60146167360"><span>Call</span> 014-616 7360</a></li>
             <li>
-              <a
-                href="https://www.waze.com/en/live-map/directions/my/wilayah-persekutuan-kuala-lumpur/kuala-lumpur/amir-barbershop?place=ChIJ9ZA9PAA1zDEResh-UQnlExU"
-                target="_blank"
-                ><i class="fa-brands fa-waze"></i
-              ></a>
+              <a href="https://wa.me/60146167360" target="_blank" rel="noopener"><span>WhatsApp</span> 014-616 7360</a>
             </li>
             <li>
-              <a
-                href="https://maps.app.goo.gl/5VDMmQ9rUS5ShXoH7"
-                target="_blank"
-                ><i class="fa-solid fa-location-dot"></i
-              ></a>
+              <a href="https://www.instagram.com/amirr_barbershop/" target="_blank" rel="noopener"><span>Instagram</span> @amirr_barbershop</a>
             </li>
           </ul>
         </div>
-        <div class="location-in-map" data-scroll-class="scroll-simple">
+        <img
+          class="barber-photo"
+          src="./img/amir-cutting.webp"
+          width="1100"
+          height="1294"
+          loading="lazy"
+          alt="Yusri Amir leaning in to trim the hair of a client in a barber's cape, whose face is covered by a drawn-on smiley"
+        />
+      </section>
+
+      <!-- PRICES + BOOKING -->
+      <section class="prices wrap" id="prices">
+        <div class="head">
+          <h2>Pick a cut, pick a time</h2>
+          <p>Affordable haircuts, without compromising on style or quality.</p>
+        </div>
+
+        <form class="booking" id="booking">
+          <fieldset class="board">
+            <legend>Price list</legend>
+            <label><input type="radio" name="service" value="Adult" data-price="20" data-say="an adult haircut" checked /><span>Adult</span><b>RM20</b></label>
+            <label><input type="radio" name="service" value="Secondary school" data-price="15" data-say="a secondary school haircut" /><span>Secondary school</span><b>RM15</b></label>
+            <label><input type="radio" name="service" value="Primary school" data-price="12" data-say="a primary school haircut" /><span>Primary school</span><b>RM12</b></label>
+            <label><input type="radio" name="service" value="Kid" data-price="10" data-say="a kid's haircut" /><span>Kid</span><b>RM10</b></label>
+            <label><input type="radio" name="service" value="Haircut and wash" data-price="25" data-say="a haircut and wash" /><span>Haircut and wash</span><b>RM25</b></label>
+            <label><input type="radio" name="service" value="Wash" data-price="10" data-say="a wash" /><span>Wash only</span><b>RM10</b></label>
+          </fieldset>
+
+          <div class="slot" id="book">
+            <!-- Days and times are filled in by script.js; without it, the WhatsApp button still works -->
+            <div id="slot-fields" hidden>
+              <fieldset class="days">
+                <legend>Day</legend>
+                <div class="days-row" id="days"></div>
+              </fieldset>
+              <div class="field">
+                <label for="time">Time</label>
+                <select id="time" name="time"></select>
+              </div>
+              <p class="style-pick" id="style-pick" hidden>
+                <span>Style: <b id="style-name"></b></span>
+                <button type="button" id="style-clear">Remove</button>
+              </p>
+              <div class="message">
+                <p class="message-label" id="message-label">Your message to Amir</p>
+                <output class="bubble" id="message" aria-labelledby="message-label"></output>
+              </div>
+            </div>
+            <a
+              class="btn btn-red btn-full"
+              id="send"
+              href="https://wa.me/60146167360?text=Hi%20Amir%2C%20I%27d%20like%20to%20book%20a%20haircut."
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
+              Send on WhatsApp
+            </a>
+            <p class="note">Your slot is set once Amir replies. No booking? Just walk in.</p>
+          </div>
+        </form>
+      </section>
+
+      <!-- FIND US -->
+      <section class="find" id="find-us">
+        <div class="find-copy">
+          <h2>Above 99 Speedmart, Jalan Jujur</h2>
+          <address>
+            16A, Block 3, Jalan Jujur 2,<br />
+            Bandar Tun Razak,<br />
+            56000 Kuala Lumpur
+          </address>
+          <div class="actions">
+            <a
+              class="btn btn-white"
+              href="https://www.waze.com/en/live-map/directions/my/wilayah-persekutuan-kuala-lumpur/kuala-lumpur/amir-barbershop?place=ChIJ9ZA9PAA1zDEResh-UQnlExU"
+              target="_blank"
+              rel="noopener"
+              >Open in Waze</a
+            >
+            <a class="btn btn-line" href="https://maps.app.goo.gl/5VDMmQ9rUS5ShXoH7" target="_blank" rel="noopener">Google Maps</a>
+          </div>
+
+          <h3>Open every day, 3pm to 11pm</h3>
+        </div>
+        <div class="find-map">
           <iframe
+            title="Map showing Amir Barbershop on Jalan Jujur 2"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d249.00178021913428!2d101.72109321656723!3d3.0870720495030675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc35003c3d90f5%3A0x1513e509517ec87a!2sAmir%20Barbershop!5e0!3m2!1sen!2smy!4v1765102914973!5m2!1sen!2smy"
-            style="border: 0"
-            allowfullscreen=""
+            allowfullscreen
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
         </div>
-      </div>
-    </section>
-
-    <!-- SECTION BARBER -->
-    <section id="barber" class="barber">
-      <div class="barber-container">
-        <div class="barber-link barber-link-hide-mobile">
-          <ul>
-            <li>
-              <a href="tel:+60146167360"><i class="fa-solid fa-phone"></i></a>
-            </li>
-            <li>
-              <a href="https://wa.me/+60146167360" target="_blank"
-                ><i class="fa-brands fa-whatsapp"></i>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.instagram.com/amirr_barbershop/?igsh=dWtkeGthdXMwYTl6&utm_source=qr#"
-                target="_blank"
-                ><i class="fa-brands fa-instagram"></i>
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="barber-img">
-          <div class="barber-content-img-gradient"></div>
-          <img src="./img/Amir.png" alt="Yusri Amir" loading="lazy" />
-          <div class="barber-content-show-mobile">
-            <div class="barber-text"><p>Meet</p></div>
-            <div class="barber-name">
-              <p><span class="title-highlight-inverted">Yusri Amir</span></p>
-            </div>
-            <div class="barber-title">
-              <p>The only Bandar Tun Razak barber you'll ever need.</p>
-            </div>
-            <div class="barber-link">
-              <ul>
-                <li>
-                  <a href="tel:+60146167360"
-                    ><i class="fa-solid fa-phone"></i>
-                    <span class="barber-link-show-630px">+60146167360</span></a
-                  >
-                </li>
-                <li>
-                  <a href="https://wa.me/+60146167360" target="_blank"
-                    ><i class="fa-brands fa-whatsapp"></i>
-                    <span class="barber-link-show-630px">+60146167360</span></a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.instagram.com/amirr_barbershop/?igsh=dWtkeGthdXMwYTl6&utm_source=qr#"
-                    target="_blank"
-                    ><i class="fa-brands fa-instagram">
-                      <span class="barber-link-show-630px"
-                        >@amirr_barbershop</span
-                      ></i
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="barber-content">
-          <div class="barber-text"><p>Meet</p></div>
-          <div class="barber-name">
-            <p><span class="title-highlight-inverted">Yusri Amir</span></p>
-          </div>
-          <div class="barber-title">
-            <p>The only Bandar Tun Razak barber you'll ever need.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION GALLERY -->
-    <section id="gallery" class="gallery">
-      <div class="gallery-container">
-        <div class="gallery-title">
-          <p><span class="title-highlight-inverted">OUR ARTS</span></p>
-        </div>
-        <div class="gallery-content scroller">
-          <ul class="gallery-list scroller-inner">
-            <li>
-              <img
-                src="./img/photo_2025-02-19_22-13-56.jpg"
-                alt=""
-                loading="lazy"
-              />
-              <p>Hair Tattoo</p>
-            </li>
-            <li>
-              <img
-                src="./img/photo_2025-02-19_22-13-58.jpg"
-                alt=""
-                loading="lazy"
-              />
-              <p>High Fade</p>
-            </li>
-            <li>
-              <img
-                src="./img/photo_2025-02-19_22-14-00.jpg"
-                alt=""
-                loading="lazy"
-              />
-              <p>Mid Fade</p>
-            </li>
-            <li>
-              <img
-                src="./img/photo_2025-02-19_22-14-01.jpg"
-                alt=""
-                loading="lazy"
-              />
-              <p>Mullet</p>
-            </li>
-            <li>
-              <img
-                src="./img/photo_2025-02-19_22-14-02.jpg"
-                alt=""
-                loading="lazy"
-              />
-              <p>High Fade</p>
-            </li>
-            <li>
-              <img
-                src="./img/photo_2025-02-19_22-20-42.jpg"
-                alt=""
-                loading="lazy"
-              />
-              <p>Taper Fade</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer>
-      <div class="footer-container">
-        <!-- <div class="footer-top">
-          <div class="footer-top-left">
-            <p><span class="text-bold">Quick Links</span></p>
-            <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#pricing">Pricing</a></li>
-              <li><a href="#location">Location</a></li>
-              <li><a href="#barber">Barber</a></li>
-              <li><a href="#gallery">Gallery</a></li>
-            </ul>
-          </div>
-          <div class="footer-top-right">
-            <p><span class="text-bold">Contact Us</span></p>
-            <ul>
-              <li>
-                <span class="footer-icon"
-                  ><i class="fa-solid fa-location-dot"></i
-                ></span>
-                <a
-                  href="https://www.google.com/maps/place/Amir+Barbershop/@3.0869917,101.6489753,13z/data=!4m7!3m6!1s0x31cc35003c3d90f5:0x1513e509517ec87a!8m2!3d3.0869917!4d101.7210731!15sCg9hbWlyIGJhcmJlcnNob3CSAQpoYWlyX3NhbG9u4AEA!16s%2Fg%2F11ms2_gpq0!5m1!1e1?entry=tts&g_ep=EgoyMDI2MDEyNy4wIPu8ASoASAFQAw%3D%3D&skid=e35f9e7f-8c03-45ce-8655-c834ea615f6c"
-                  target="_blank"
-                >
-                  16A, Block 3, Jalan Jujur 2, Bandar Tun Razak, 56000 Kuala
-                  Lumpur, WPKL</a
-                >
-              </li>
-              <li>
-                <span class="footer-icon"
-                  ><i class="fa-solid fa-location-dot"></i
-                ></span>
-                <a href="https://wa.me/+60146167360" target="_blank">
-                  @amirr_barbershop</a
-                >
-              </li>
-              <li>
-                <span class="footer-icon"
-                  ><i class="fa-solid fa-location-dot"></i
-                ></span>
-                <a
-                  href="https://www.instagram.com/amirr_barbershop/?igsh=dWtkeGthdXMwYTl6&utm_source=qr#"
-                  target="_blank"
-                >
-                  +60146167360</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div> -->
-        <!-- <div class="footer-bot"> -->
-        <p>
-          <i class="fa-regular fa-copyright"></i> 2025
-          <span class="text-bold">Amir Barbershop</span>. All Rights Reserved.
-          Made by
-          <a href="https://muhdsyahirk.com" target="_blank"
-            ><span class="text-bold">muhdsyahirk</span></a
-          >.
-        </p>
-        <!-- </div> -->
-      </div>
+    <footer class="foot">
+      <img src="./img/logo.webp" width="824" height="185" loading="lazy" alt="Amir Barbershop" />
+      <p>
+        &copy; <span id="year">2026</span> Amir Barbershop. Made by
+        <a href="https://muhdsyahirk.com" target="_blank" rel="noopener">muhdsyahirk</a>.
+      </p>
     </footer>
 
-    <script src="./script.js" defer></script>
+    <!-- Thumb-reach shortcuts, phones only -->
+    <div class="dock" id="dock" inert>
+      <a href="#prices">Book</a>
+      <a href="tel:+60146167360">Call</a>
+      <a href="#find-us">Directions</a>
+    </div>
+
+    <script src="./script.js"></script>
   </body>
 </html>

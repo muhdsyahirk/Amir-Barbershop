@@ -1,138 +1,174 @@
-// LOADING
-const loader = document.getElementById("loader");
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    loader.classList.add("loader-hidden");
-    scrollInitialiser();
+// ---------- SHOP DETAILS ----------
+// Hours are in minutes after midnight. If they change, also update the hours written in index.html
+// (search for "3pm" and "15:00"). Prices live in index.html (data-price + the visible RM).
+const PHONE = "60146167360";
+const OPENS = 15 * 60; // 3pm
+const CLOSES = 23 * 60; // 11pm
+const LAST_SLOT = CLOSES - 30; // last bookable time
 
-    setTimeout(() => {
-      loader.style.display = "none";
-    }, 1000);
-  }, 500);
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const $ = (id) => document.getElementById(id);
+
+// Shop time, wherever the visitor is. Malaysia is always UTC+8, so shift once and read with getUTC*().
+const shopNow = () => new Date(Date.now() + 8 * 60 * 60 * 1000);
+const minutesOf = (date) => date.getUTCHours() * 60 + date.getUTCMinutes();
+const addDays = (date, n) => new Date(date.getTime() + n * 24 * 60 * 60 * 1000);
+
+// 930 -> "3:30pm" (the shop only opens in the afternoon, so it is always pm)
+const clock = (mins) => {
+  const hour = Math.floor(mins / 60) - 12;
+  const rest = mins % 60;
+  return `${hour}${rest ? ":" + String(rest).padStart(2, "0") : ""}pm`;
+};
+
+// ---------- OPEN / CLOSED ----------
+function shopStatus(now) {
+  const mins = minutesOf(now);
+  if (mins >= OPENS && mins < CLOSES) return { open: true, text: `Open now, until ${clock(CLOSES)}` };
+  const when = mins < OPENS ? "today" : "tomorrow";
+  return { open: false, text: `Closed now, opens ${clock(OPENS)} ${when}` };
+}
+
+function showStatus() {
+  const { open, text } = shopStatus(shopNow());
+  document.body.classList.toggle("is-open", open); // fills in the dot beside the status
+  if ($("status-text").textContent !== text) $("status-text").textContent = text;
+}
+
+showStatus();
+setInterval(showStatus, 30 * 1000);
+$("year").textContent = shopNow().getUTCFullYear();
+
+// ---------- BOOKING ----------
+const form = $("booking");
+const timeSelect = $("time");
+let pickedStyle = "";
+
+// First slot still bookable on a given day (today needs a little notice)
+const firstSlot = (isToday, now) =>
+  isToday ? Math.max(OPENS, Math.ceil((minutesOf(now) + 15) / 30) * 30) : OPENS;
+
+function buildDays() {
+  const now = shopNow();
+  const skipToday = firstSlot(true, now) > LAST_SLOT ? 1 : 0;
+
+  $("days").replaceChildren(
+    ...Array.from({ length: 7 }, (_, i) => {
+      const offset = i + skipToday;
+      const date = addDays(now, offset);
+      const short = `${DAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "day";
+      input.value = offset === 0 ? `today (${short})` : short;
+      input.checked = i === 0;
+      input.setAttribute("aria-label", offset === 0 ? `Today, ${short}` : short);
+
+      const label = document.createElement("label");
+      label.className = "day";
+      const name = document.createElement("span");
+      name.textContent = offset === 0 ? "Today" : DAYS[date.getUTCDay()];
+      const number = document.createElement("b");
+      number.textContent = date.getUTCDate();
+      label.append(input, name, number);
+      return label;
+    }),
+  );
+}
+
+function buildTimes() {
+  const isToday = form.elements.day.value.startsWith("today");
+  const keep = timeSelect.value;
+  const options = [];
+  for (let m = firstSlot(isToday, shopNow()); m <= LAST_SLOT; m += 30) options.push(new Option(clock(m), clock(m)));
+  timeSelect.replaceChildren(...options);
+  if (options.some((o) => o.value === keep)) timeSelect.value = keep;
+}
+
+function updateMessage() {
+  const service = form.querySelector("[name=service]:checked");
+  const style = service.value === "Wash" ? "" : pickedStyle; // a wash has no style
+
+  $("style-pick").hidden = !style;
+  $("style-name").textContent = style;
+
+  const message =
+    `Hi Amir, I'd like to book ${service.dataset.say} (RM${service.dataset.price}) ` +
+    `for ${form.elements.day.value} at ${timeSelect.value}.` +
+    (style ? ` Style: ${style.toLowerCase()}.` : "") +
+    " Is that time free?";
+
+  $("message").textContent = message;
+  $("send").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+}
+
+buildDays();
+buildTimes();
+updateMessage();
+$("slot-fields").hidden = false;
+
+form.addEventListener("change", (event) => {
+  if (event.target.name === "day") buildTimes();
+  updateMessage();
+});
+form.addEventListener("submit", (event) => event.preventDefault());
+
+$("style-clear").addEventListener("click", () => {
+  pickedStyle = "";
+  updateMessage();
+  timeSelect.focus();
 });
 
-// NAV
-const navBurger = document.querySelector(".nav-burger");
-const burger_cross = navBurger.querySelector("i");
-const navItem = document.querySelector(".nav-item");
-
-navBurger.addEventListener("click", () => {
-  navItem.classList.toggle("nav-item-mobile");
-  changeBurgerCross();
-});
-
-const navLinks = document.querySelectorAll(".nav-item li a");
-navLinks.forEach((link) => {
+// "Ask for this" on a photo: carry the style into the message, then the link scrolls to the form
+document.querySelectorAll("[data-style]").forEach((link) => {
   link.addEventListener("click", () => {
-    navItem.classList.remove("nav-item-mobile");
-    changeBurgerCross();
+    pickedStyle = link.dataset.style;
+    if (form.elements.service.value === "Wash") form.elements.service.value = "Adult";
+    updateMessage();
   });
 });
 
-document.addEventListener("click", (event) => {
-  if (!navBurger.contains(event.target) && !navItem.contains(event.target)) {
-    navItem.classList.remove("nav-item-mobile");
-    if (burger_cross.classList.contains("fa-times")) {
-      burger_cross.classList.replace("fa-times", "fa-bars");
-    }
+// If the page was left open for hours, refresh days and times when the visitor comes back
+let builtAt = Date.now();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || Date.now() - builtAt < 10 * 60 * 1000) return;
+  builtAt = Date.now();
+  showStatus();
+  buildDays();
+  buildTimes();
+  updateMessage();
+});
+
+// ---------- MENU (PHONES) ----------
+const toggle = $("menu-toggle");
+const menu = $("menu");
+
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", open);
+  toggle.textContent = open ? "Close" : "Menu";
+}
+toggle.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", (event) => event.target.closest("a") && setMenu(false));
+document.addEventListener("click", (event) => !event.target.closest(".bar") && setMenu(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("open")) {
+    setMenu(false);
+    toggle.focus();
   }
 });
 
-function changeBurgerCross() {
-  if (burger_cross.classList.contains("fa-bars")) {
-    burger_cross.classList.replace("fa-bars", "fa-times");
-  } else {
-    burger_cross.classList.replace("fa-times", "fa-bars");
-  }
-}
-
-// Scroll -> Reveal Sosmed
-const linkWidth = 630;
-
-if (window.innerWidth < linkWidth) {
-  const linkTexts = document.querySelectorAll(".barber-link-show-630px");
-
-  const observerLink = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle(
-          "barber-link-transition",
-          entry.isIntersecting,
-        );
-        // if (entry.isIntersecting) observerLink.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 1,
-    },
-  );
-
-  linkTexts.forEach((x) => {
-    observerLink.observe(x);
-  });
-}
-
-// GALLERY INFINITE SCROLL
-const scroller = document.querySelectorAll(".scroller");
-
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  addAnimation();
-}
-
-function addAnimation() {
-  scroller.forEach((scroller) => {
-    scroller.setAttribute("data-animated", true);
-
-    const scrollerInner = scroller.querySelector(".scroller-inner");
-
-    if (scrollerInner) {
-      const scrollerContent = Array.from(scrollerInner.children);
-      scrollerContent.forEach((item) => {
-        const duplicatedItem = item.cloneNode(true);
-        duplicatedItem.setAttribute("aria-hidden", true);
-        scrollerInner.appendChild(duplicatedItem);
-      });
-    }
-  });
-}
-
-// SCROLL ANIMATION
-function scrollInitialiser() {
-  const scrollElements = document.querySelectorAll("[data-scroll-class]");
-
-  const scrollObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const className = entry.target.dataset.scrollClass;
-          entry.target.classList.add(className);
-          scrollObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.5 },
-  );
-
-  scrollElements.forEach((el) => scrollObserver.observe(el));
-}
-
-// TYPING ANIMATION
-// const text =
-//   "Your underrated kedai gunting rambut. Clean cuts, fresh fades, affordable prices. Walk in or book via call or WhatsApp.";
-// const element = document.getElementById("typewriter-text");
-// let index = 0;
-
-// function typeWriter() {
-//   if (index < text.length) {
-//     element.textContent += text.charAt(index);
-//     index++;
-//     setTimeout(typeWriter, 50);
-//   } else {
-//     setTimeout(() => {
-//       element.style.setProperty("--cursor", "none");
-//     }, 1000);
-//   }
-// }
-// window.addEventListener("load", () => {
-//   setTimeout(typeWriter, 500);
-// });
+// ---------- DOCK (PHONES) ----------
+// Shown once the hero buttons are gone, hidden again while the booking form is on screen
+const dock = $("dock");
+const covered = new Set();
+const dockObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => covered[entry.isIntersecting ? "add" : "delete"](entry.target));
+  const show = covered.size === 0;
+  dock.classList.toggle("show", show);
+  dock.inert = !show;
+});
+[document.querySelector(".hero"), $("book")].forEach((el) => dockObserver.observe(el));
