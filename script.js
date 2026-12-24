@@ -1,6 +1,7 @@
 // ---------- SHOP DETAILS ----------
 // Hours are in minutes after midnight. If they change, also update the hours written in index.html
 // (search for "3pm" and "15:00"). Prices live in index.html (data-price + the visible RM).
+// Closed for a day? Add the date to days-off.txt, nothing to change here.
 const PHONE = "60146167360";
 const OPENS = 15 * 60; // 3pm
 const CLOSES = 23 * 60; // 11pm
@@ -23,12 +24,38 @@ const clock = (mins) => {
   return `${hour}${rest ? ":" + String(rest).padStart(2, "0") : ""}pm`;
 };
 
+// "Fri 25 Dec"
+const shortDate = (date) => `${DAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+
+// ---------- DAYS OFF ----------
+let daysOff = new Set(); // "25/12/2026", filled from days-off.txt
+const isOff = (date) => daysOff.has(`${date.getUTCDate()}/${date.getUTCMonth() + 1}/${date.getUTCFullYear()}`);
+
+async function loadDaysOff() {
+  try {
+    const file = await fetch("./days-off.txt", { cache: "no-cache" });
+    if (!file.ok) return;
+    const dates = (await file.text()).matchAll(/^\s*(\d{1,2})[/-](\d{1,2})[/-](\d{4})/gm);
+    daysOff = new Set([...dates].map(([, day, month, year]) => [+day, +month, +year].join("/")));
+  } catch {
+    return; // file could not be reached: carry on with the normal hours
+  }
+  const next30 = Array.from({ length: 30 }, (_, i) => addDays(shopNow(), i)).filter(isOff);
+  $("days-off").hidden = next30.length === 0;
+  $("days-off").textContent = `Closed on ${next30.map(shortDate).join(", ")}`;
+  refresh();
+}
+
 // ---------- OPEN / CLOSED ----------
 function shopStatus(now) {
   const mins = minutesOf(now);
-  if (mins >= OPENS && mins < CLOSES) return { open: true, text: `Open now, until ${clock(CLOSES)}` };
-  const when = mins < OPENS ? "today" : "tomorrow";
-  return { open: false, text: `Closed now, opens ${clock(OPENS)} ${when}` };
+  const offToday = isOff(now);
+  if (!offToday && mins >= OPENS && mins < CLOSES) return { open: true, text: `Open now, until ${clock(CLOSES)}` };
+
+  let ahead = mins < OPENS ? 0 : 1; // days until it opens again
+  while (isOff(addDays(now, ahead))) ahead++;
+  const when = ["today", "tomorrow"][ahead] ?? `on ${shortDate(addDays(now, ahead))}`;
+  return { open: false, text: `Closed ${offToday ? "today" : "now"}, opens ${clock(OPENS)} ${when}` };
 }
 
 function showStatus() {
@@ -86,18 +113,21 @@ const firstSlot = (isToday, now) =>
 function buildDays() {
   const now = shopNow();
   const skipToday = firstSlot(true, now) > LAST_SLOT ? 1 : 0;
+  const keep = form.elements.day?.value; // a day the visitor already picked
+
+  // the next 7 days the shop is open
+  const offsets = [];
+  for (let n = skipToday; offsets.length < 7; n++) if (!isOff(addDays(now, n))) offsets.push(n);
 
   $("days").replaceChildren(
-    ...Array.from({ length: 7 }, (_, i) => {
-      const offset = i + skipToday;
+    ...offsets.map((offset) => {
       const date = addDays(now, offset);
-      const short = `${DAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+      const short = shortDate(date);
 
       const input = document.createElement("input");
       input.type = "radio";
       input.name = "day";
       input.value = offset === 0 ? `today (${short})` : short;
-      input.checked = i === 0;
       input.setAttribute("aria-label", offset === 0 ? `Today, ${short}` : short);
 
       const label = document.createElement("label");
@@ -110,6 +140,8 @@ function buildDays() {
       return label;
     }),
   );
+  const days = [...$("days").querySelectorAll("input")];
+  (days.find((day) => day.value === keep) ?? days[0]).checked = true;
 }
 
 function buildTimes() {
@@ -152,9 +184,14 @@ function updateMessage() {
   $("send").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
 }
 
-buildDays();
-buildTimes();
-updateMessage();
+function refresh() {
+  showStatus();
+  buildDays();
+  buildTimes();
+  updateMessage();
+}
+refresh();
+loadDaysOff();
 $("slot-fields").hidden = false;
 
 board.prepend(pick);
@@ -187,10 +224,8 @@ let builtAt = Date.now();
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || Date.now() - builtAt < 10 * 60 * 1000) return;
   builtAt = Date.now();
-  showStatus();
-  buildDays();
-  buildTimes();
-  updateMessage();
+  refresh();
+  loadDaysOff();
 });
 
 // ---------- MENU (PHONES) ----------

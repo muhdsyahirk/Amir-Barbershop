@@ -1,0 +1,6 @@
+# DAYS THE SHOP IS CLOSED
+# One date per line, written day/month/year. You can add a note after it.
+# Lines that start with # are ignored. Old dates do no harm.
+#
+# Example (copy it below without the #):
+# 1/1/2027 New Year

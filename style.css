@@ -660,6 +660,9 @@ address {
   border-top: 1px solid rgb(255 255 255 / 0.45);
   font-size: 1.3rem;
 }
+.days-off {
+  margin-top: 8px;
+}
 .find-map {
   position: relative;
   min-height: 420px;
