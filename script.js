@@ -14,38 +14,94 @@ const $ = (id) => document.getElementById(id);
 const WORDS = {
   en: {
     days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    months: [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ],
     clock: (time) => `${time}pm`,
     today: "Today",
     open: (closing) => `Open now, until ${closing}`,
-    closed: (allDay, opening, when) => `Closed ${allDay ? "today" : "now"}, opens ${opening} ${when}`,
+    closed: (allDay, opening, when) =>
+      `Closed ${allDay ? "today" : "now"}, opens ${opening} ${when}`,
     when: (ahead, date) => ["today", "tomorrow"][ahead] ?? `on ${date}`,
     daysOff: (dates) => `Closed on ${dates}`,
     anyone: "Anyone free",
     // "beard trim" -> "a beard trim"
     service: (name) => `${/^[aeiou]/.test(name) ? "an" : "a"} ${name}`,
-    message: ({ to, what, price, barber, anyone, isToday, date, time, style }) =>
+    message: ({
+      to,
+      what,
+      price,
+      barber,
+      anyone,
+      isToday,
+      date,
+      time,
+      style,
+    }) =>
       `Hi ${to}, I'd like to book ${what} (${price})` +
-      (barber ? ` with ${barber === to ? "you" : barber}` : anyone ? " with whoever is free" : "") +
-      ` for ${isToday ? `today (${date})` : date} at ${time}.${style ? ` Style: ${style}.` : ""} Is that time free?`,
+      (barber
+        ? ` with ${barber === to ? "you" : barber}`
+        : anyone
+          ? " with whoever is free"
+          : "") +
+      ` for ${isToday ? `today (${date})` : date} at ${time}.${style ? ` Style: ${style}.` : ""} Is that time available?`,
     menu: "Menu",
     close: "Close",
     otherLanguage: "Tukar ke Bahasa Melayu",
   },
   bm: {
     days: ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"],
-    months: ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"],
+    months: [
+      "Jan",
+      "Feb",
+      "Mac",
+      "Apr",
+      "Mei",
+      "Jun",
+      "Jul",
+      "Ogos",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Dis",
+    ],
     clock: (time, mins) => `${time} ${mins < 19 * 60 ? "petang" : "malam"}`,
     today: "Hari ini",
     open: (closing) => `Buka sekarang, sampai ${closing}`,
-    closed: (allDay, opening, when) => `Tutup ${allDay ? "hari ini" : "sekarang"}, buka ${opening} ${when}`,
+    closed: (allDay, opening, when) =>
+      `Tutup ${allDay ? "hari ini" : "sekarang"}, buka ${opening} ${when}`,
     when: (ahead, date) => ["hari ini", "esok"][ahead] ?? `pada ${date}`,
     daysOff: (dates) => `Tutup pada ${dates}`,
     anyone: "Sesiapa pun",
     service: (name) => name,
-    message: ({ to, what, price, barber, anyone, isToday, date, time, style }) =>
+    message: ({
+      to,
+      what,
+      price,
+      barber,
+      anyone,
+      isToday,
+      date,
+      time,
+      style,
+    }) =>
       `Hi ${to}, saya nak tempah ${what} (${price})` +
-      (barber ? ` dengan ${barber}` : anyone ? " dengan mana-mana barber yang free" : "") +
+      (barber
+        ? ` dengan ${barber}`
+        : anyone
+          ? " dengan mana-mana barber yang free"
+          : "") +
       ` untuk ${isToday ? `hari ini (${date})` : date}, ${time}.${style ? ` Gaya: ${style}.` : ""} Masa tu kosong tak?`,
     menu: "Menu",
     close: "Tutup",
@@ -70,7 +126,10 @@ const addDays = (date, n) => new Date(date.getTime() + n * 24 * 60 * 60 * 1000);
 const clock = (mins) => {
   const hour = Math.floor(mins / 60) - 12;
   const rest = mins % 60;
-  return words().clock(`${hour}${rest ? ":" + String(rest).padStart(2, "0") : ""}`, mins);
+  return words().clock(
+    `${hour}${rest ? ":" + String(rest).padStart(2, "0") : ""}`,
+    mins,
+  );
 };
 
 // "Fri 25 Dec" or "Jum 25 Dis"
@@ -78,7 +137,8 @@ const shortDate = (date) =>
   `${words().days[date.getUTCDay()]} ${date.getUTCDate()} ${words().months[date.getUTCMonth()]}`;
 
 // "25/12/2026", and back to a date
-const dayKey = (date) => `${date.getUTCDate()}/${date.getUTCMonth() + 1}/${date.getUTCFullYear()}`;
+const dayKey = (date) =>
+  `${date.getUTCDate()}/${date.getUTCMonth() + 1}/${date.getUTCFullYear()}`;
 const fromKey = (key) => {
   const [day, month, year] = key.split("/");
   return new Date(Date.UTC(year, month - 1, day));
@@ -92,8 +152,12 @@ async function loadDaysOff() {
   try {
     const file = await fetch("./days-off.txt", { cache: "no-cache" });
     if (!file.ok) return;
-    const dates = (await file.text()).matchAll(/^\s*(\d{1,2})[/-](\d{1,2})[/-](\d{4})/gm);
-    daysOff = new Set([...dates].map(([, day, month, year]) => [+day, +month, +year].join("/")));
+    const dates = (await file.text()).matchAll(
+      /^\s*(\d{1,2})[/-](\d{1,2})[/-](\d{4})/gm,
+    );
+    daysOff = new Set(
+      [...dates].map(([, day, month, year]) => [+day, +month, +year].join("/")),
+    );
   } catch {
     return; // file could not be reached: carry on with the normal hours
   }
@@ -101,7 +165,9 @@ async function loadDaysOff() {
 }
 
 function showDaysOff() {
-  const next30 = Array.from({ length: 30 }, (_, i) => addDays(shopNow(), i)).filter(isOff);
+  const next30 = Array.from({ length: 30 }, (_, i) =>
+    addDays(shopNow(), i),
+  ).filter(isOff);
   $("days-off").hidden = next30.length === 0;
   $("days-off").textContent = words().daysOff(next30.map(shortDate).join(", "));
 }
@@ -110,7 +176,8 @@ function showDaysOff() {
 function shopStatus(now) {
   const mins = minutesOf(now);
   const offToday = isOff(now);
-  if (!offToday && mins >= OPENS && mins < CLOSES) return { open: true, text: words().open(clock(CLOSES)) };
+  if (!offToday && mins >= OPENS && mins < CLOSES)
+    return { open: true, text: words().open(clock(CLOSES)) };
 
   let ahead = mins < OPENS ? 0 : 1; // days until it opens again
   while (isOff(addDays(now, ahead))) ahead++;
@@ -122,7 +189,8 @@ function showStatus() {
   const { open, text } = shopStatus(shopNow());
   document.body.classList.toggle("is-open", open); // dot beside the status: white and glowing
   document.body.classList.toggle("is-closed", !open); // or still and red
-  if ($("status-text").textContent !== text) $("status-text").textContent = text;
+  if ($("status-text").textContent !== text)
+    $("status-text").textContent = text;
 }
 
 setInterval(showStatus, 30 * 1000);
@@ -144,7 +212,9 @@ if ("IntersectionObserver" in window) {
     { rootMargin: "0px 0px -12% 0px" },
   );
   document.documentElement.classList.add("motion");
-  document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
+  document
+    .querySelectorAll("[data-reveal]")
+    .forEach((el) => reveal.observe(el));
 }
 
 // The shop photo drifts a little towards the mouse (touch screens have no cursor to follow)
@@ -156,7 +226,10 @@ const drift = (x, y) => {
 hero.addEventListener("pointermove", (event) => {
   if (event.pointerType !== "mouse") return;
   const box = hero.getBoundingClientRect();
-  drift(((event.clientX - box.left) / box.width) * 2 - 1, ((event.clientY - box.top) / box.height) * 2 - 1);
+  drift(
+    ((event.clientX - box.left) / box.width) * 2 - 1,
+    ((event.clientY - box.top) / box.height) * 2 - 1,
+  );
 });
 hero.addEventListener("pointerleave", () => drift(0, 0));
 
@@ -170,10 +243,10 @@ const barbers = [...document.querySelectorAll("[data-barber]")].map((el) => ({
   name: el.dataset.barber,
   phone: (el.dataset.phone ?? "").replace(/\D/g, "").replace(/^0/, "60"), // 012-345 6789 -> 60123456789
   off: (el.dataset.off ?? "").toLowerCase(), // "mon tue"
-  photo: el.querySelector("img")?.getAttribute("src"),
 }));
 const owner = barbers[0];
-const pickedBarber = () => barbers.find(({ name }) => name === form.elements.barber?.value); // undefined: anyone
+const pickedBarber = () =>
+  barbers.find(({ name }) => name === form.elements.barber?.value); // undefined: anyone
 
 // One choice in the form: a radio button with something visible beside it
 function choice(group, value, className, ...content) {
@@ -192,14 +265,10 @@ function buildBarbers() {
   const keep = form.elements.barber?.value ?? "";
   $("who-row").replaceChildren(
     choice("barber", "", "who-pick", words().anyone),
-    ...barbers.map(({ name, photo }) => {
-      const face = document.createElement("img");
-      face.alt = "";
-      if (photo) face.src = photo;
-      return choice("barber", name, "who-pick", face, name);
-    }),
+    ...barbers.map(({ name }) => choice("barber", name, "who-pick", name)),
   );
-  form.elements.barber.value = keep;
+  // "Anyone free" has an empty value, which form.elements.barber.value = "" cannot pick
+  [...form.elements.barber].find((input) => input.value === keep).checked = true;
   $("who").hidden = false;
 }
 
@@ -214,9 +283,12 @@ function buildDays() {
 
   // the next 7 days when the shop is open and the chosen barber works
   const away = pickedBarber()?.off ?? "";
-  const works = (date) => !isOff(date) && !away.includes(WORDS.en.days[date.getUTCDay()].toLowerCase());
+  const works = (date) =>
+    !isOff(date) &&
+    !away.includes(WORDS.en.days[date.getUTCDay()].toLowerCase());
   const offsets = [];
-  for (let n = skipToday; offsets.length < 7 && n < 90; n++) if (works(addDays(now, n))) offsets.push(n);
+  for (let n = skipToday; offsets.length < 7 && n < 90; n++)
+    if (works(addDays(now, n))) offsets.push(n);
 
   $("days").replaceChildren(
     ...offsets.map((offset) => {
@@ -224,11 +296,17 @@ function buildDays() {
       const short = shortDate(date);
 
       const name = document.createElement("span");
-      name.textContent = offset === 0 ? words().today : words().days[date.getUTCDay()];
+      name.textContent =
+        offset === 0 ? words().today : words().days[date.getUTCDay()];
       const number = document.createElement("b");
       number.textContent = date.getUTCDate();
       const day = choice("day", dayKey(date), "day", name, number);
-      day.querySelector("input").setAttribute("aria-label", offset === 0 ? `${words().today}, ${short}` : short);
+      day
+        .querySelector("input")
+        .setAttribute(
+          "aria-label",
+          offset === 0 ? `${words().today}, ${short}` : short,
+        );
       return day;
     }),
   );
@@ -240,7 +318,8 @@ function buildTimes() {
   const isToday = form.elements.day.value === dayKey(shopNow());
   const keep = timeSelect.value;
   const options = [];
-  for (let m = firstSlot(isToday, shopNow()); m <= LAST_SLOT; m += 30) options.push(new Option(clock(m), m));
+  for (let m = firstSlot(isToday, shopNow()); m <= LAST_SLOT; m += 30)
+    options.push(new Option(clock(m), m));
   timeSelect.replaceChildren(...options);
   if (options.some((o) => o.value === keep)) timeSelect.value = keep;
 }
@@ -260,7 +339,8 @@ function updateMessage() {
   const service = form.querySelector("[name=service]:checked");
   const row = service.closest("label");
   const name = row.querySelector("span").textContent.trim().toLowerCase();
-  const what = service.dataset[lang === "bm" ? "sayBm" : "say"] || words().service(name);
+  const what =
+    service.dataset[lang === "bm" ? "sayBm" : "say"] || words().service(name);
   const style = "noStyle" in service.dataset ? "" : pickedStyle; // a wash or a perm has no style
 
   // A barber with their own number gets the message; for anyone else it goes to the owner
@@ -284,11 +364,16 @@ function updateMessage() {
   });
 
   document.querySelectorAll(".to").forEach((el) => (el.textContent = to.name));
-  $("send").href = `https://wa.me/${to.phone}?text=${encodeURIComponent(message)}`;
+  $("send").href =
+    `https://wa.me/${to.phone}?text=${encodeURIComponent(message)}`;
   movePick();
   if ($("message").textContent === message) return;
   $("message").textContent = message;
-  if (!calm.matches) $("message").animate({ transform: ["scale(0.97)", "scale(1.015)", "none"] }, 280);
+  if (!calm.matches)
+    $("message").animate(
+      { transform: ["scale(0.97)", "scale(1.015)", "none"] },
+      280,
+    );
 }
 
 function refresh() {
@@ -300,13 +385,20 @@ function refresh() {
 }
 
 // Everything with data-bm: remember the English, then show one or the other
-const translated = [...document.querySelectorAll("[data-bm]")].map((el) => ({ el, english: [...el.childNodes] }));
+const translated = [...document.querySelectorAll("[data-bm]")].map((el) => ({
+  el,
+  english: [...el.childNodes],
+}));
 
 function showLanguage() {
   document.documentElement.lang = lang === "bm" ? "ms" : "en"; // also moves the switch, see style.css
-  translated.forEach(({ el, english }) => el.replaceChildren(...(lang === "bm" ? [el.dataset.bm] : english)));
+  translated.forEach(({ el, english }) =>
+    el.replaceChildren(...(lang === "bm" ? [el.dataset.bm] : english)),
+  );
   $("lang").setAttribute("aria-label", words().otherLanguage);
-  $("menu-toggle").textContent = $("menu").classList.contains("open") ? words().close : words().menu;
+  $("menu-toggle").textContent = $("menu").classList.contains("open")
+    ? words().close
+    : words().menu;
   buildBarbers();
   refresh();
 }
@@ -322,11 +414,24 @@ $("lang").addEventListener("click", () => {
 
   const swap = () => {
     // The text gets longer or shorter, so hold on to whatever is near the top of the screen
-    const spots = [...document.querySelectorAll("main > section, main h2, main h3, .cuts-grid li, .board label, .field")];
-    const spot = spots.filter((el) => el.offsetParent && el.getBoundingClientRect().top < innerHeight / 3).pop();
+    const spots = [
+      ...document.querySelectorAll(
+        "main > section, main h2, main h3, .cuts-grid li, .board label, .field",
+      ),
+    ];
+    const spot = spots
+      .filter(
+        (el) =>
+          el.offsetParent && el.getBoundingClientRect().top < innerHeight / 3,
+      )
+      .pop();
     const before = spot?.getBoundingClientRect().top;
     showLanguage();
-    if (spot) scrollBy({ top: spot.getBoundingClientRect().top - before, behavior: "instant" });
+    if (spot)
+      scrollBy({
+        top: spot.getBoundingClientRect().top - before,
+        behavior: "instant",
+      });
   };
   if (calm.matches || !document.startViewTransition) swap();
   else document.startViewTransition(swap); // soft fade between the two
@@ -352,16 +457,23 @@ $("style-clear").addEventListener("click", () => {
 
 // "Ask for this" on a photo: carry the style into the message, then the link scrolls to the form
 let photoPickedPrice = false; // true while the price was chosen by tapping a photo, not by the visitor
-form.addEventListener("change", (event) => event.target.name === "service" && (photoPickedPrice = false));
+form.addEventListener(
+  "change",
+  (event) => event.target.name === "service" && (photoPickedPrice = false),
+);
 
 document.querySelectorAll(".cuts-grid a").forEach((link) => {
   link.addEventListener("click", () => {
     const own = $(link.dataset.service); // the perm and kid photos have their own price
     const current = form.querySelector("[name=service]:checked");
     if (own) own.checked = true;
-    else if (photoPickedPrice || "noStyle" in current.dataset) form.querySelector("[name=service]").checked = true;
+    else if (photoPickedPrice || "noStyle" in current.dataset)
+      form.querySelector("[name=service]").checked = true;
     photoPickedPrice = Boolean(own);
-    pickedStyle = own && "noStyle" in own.dataset ? "" : link.querySelector(".cut-name").textContent.trim();
+    pickedStyle =
+      own && "noStyle" in own.dataset
+        ? ""
+        : link.querySelector(".cut-name").textContent.trim();
     updateMessage();
   });
 });
@@ -392,9 +504,17 @@ function setMenu(open) {
   toggle.setAttribute("aria-expanded", open);
   toggle.textContent = open ? words().close : words().menu;
 }
-toggle.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-menu.addEventListener("click", (event) => event.target.closest("a") && setMenu(false));
-document.addEventListener("click", (event) => !event.target.closest(".bar") && setMenu(false));
+toggle.addEventListener("click", () =>
+  setMenu(!menu.classList.contains("open")),
+);
+menu.addEventListener(
+  "click",
+  (event) => event.target.closest("a") && setMenu(false),
+);
+document.addEventListener(
+  "click",
+  (event) => !event.target.closest(".bar") && setMenu(false),
+);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.classList.contains("open")) {
     setMenu(false);
@@ -407,9 +527,13 @@ document.addEventListener("keydown", (event) => {
 const dock = $("dock");
 const covered = new Set();
 const dockObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => covered[entry.isIntersecting ? "add" : "delete"](entry.target));
+  entries.forEach((entry) =>
+    covered[entry.isIntersecting ? "add" : "delete"](entry.target),
+  );
   const show = covered.size === 0;
   dock.classList.toggle("show", show);
   dock.inert = !show;
 });
-[document.querySelector(".hero"), $("book")].forEach((el) => dockObserver.observe(el));
+[document.querySelector(".hero"), $("book")].forEach((el) =>
+  dockObserver.observe(el),
+);

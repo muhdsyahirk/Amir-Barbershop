@@ -515,15 +515,18 @@ h1 {
   gap: 40px 20px;
 }
 .crew-list li {
-  flex: 0 1 calc((100% - 40px) / 3);
+  flex: 1 1 200px;
+  max-width: 380px;
 }
+/* cut-out photo standing on a blue panel, head above the panel's slanted top */
 .crew-list img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 15%;
-  border-radius: 6px;
-  background: var(--line);
+  object-fit: contain;
+  object-position: 50% 100%;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(174deg, transparent 18%, var(--blue) 18.2%);
 }
 .crew-list h3 {
   margin-top: 18px;
@@ -543,6 +546,21 @@ h1 {
 }
 .crew-list a:hover {
   text-decoration-thickness: 3px;
+}
+@media (min-width: 1021px) {
+  /* title on the left, people on the right */
+  .crew {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: clamp(40px, 5vw, 88px);
+    align-items: center;
+  }
+  .crew .head {
+    margin: 0;
+  }
+  .crew-list {
+    justify-content: flex-end;
+  }
 }
 
 /* ---------- REVIEWS ---------- */
@@ -717,16 +735,17 @@ cite {
 }
 .who-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(120px, 34%), 1fr)); /* 2 in a row */
   gap: 6px;
 }
 .who-pick {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 62px;
-  padding: 6px 14px 6px 6px;
+  justify-content: center;
+  text-align: center;
+  min-height: 54px;
+  padding: 6px 16px;
   border: 2px solid var(--line);
   border-radius: 6px;
   font-weight: 700;
@@ -735,17 +754,6 @@ cite {
     background-color 0.2s,
     border-color 0.2s,
     color 0.2s;
-}
-.who-pick:first-child {
-  padding-left: 16px;
-}
-.who-pick img {
-  width: 46px;
-  height: 46px;
-  object-fit: cover;
-  object-position: 50% 0;
-  border-radius: 4px;
-  background: var(--line);
 }
 .days-row {
   display: grid;
@@ -1091,6 +1099,7 @@ address {
   }
   .crew-list li {
     flex-basis: calc((100% - 12px) / 2);
+    max-width: calc((100% - 12px) / 2);
   }
   .days-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));

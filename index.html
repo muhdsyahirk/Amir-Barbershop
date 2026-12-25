@@ -170,7 +170,7 @@
           </h1>
           <p
             class="hero-sub"
-            data-bm="Potongan kemas, fade cantik. RM20 dewasa, RM10 kanak-kanak. Walk-in je, atau tempah melalui telefon atau WhatsApp."
+            data-bm="Kemas, cantik, dan murah. RM20 dewasa, RM10 kanak-kanak. Walk-in je, atau tempah melalui telefon atau WhatsApp."
           >
             Clean cuts and fresh fades. RM20 for adults, RM10 for kids. Walk in,
             or book by call or WhatsApp.
@@ -322,9 +322,9 @@
           <h2><span data-bm="Kenali">Meet</span> <br />Yusri Amir</h2>
           <p
             class="lead"
-            data-bm="Pemilik kedai, dan satu-satunya barber Bandar Tun Razak yang anda perlukan."
+            data-bm="Pemilik kedai, dan Amir di sebalik nama Amir Barbershop."
           >
-            Owner, and the only Bandar Tun Razak barber you'll ever need.
+            Owner, and the Amir in Amir Barbershop.
           </p>
           <ul class="contacts">
             <li>
@@ -358,7 +358,7 @@
         </div>
       </section>
 
-      <!-- CREW: stays hidden until a barber is added here -->
+      <!-- CREW: hides by itself when nobody is in the list -->
       <section class="crew wrap" id="crew">
         <div class="head" data-reveal>
           <h2 data-bm="Kenali geng kami">Meet the crew</h2>
@@ -372,15 +372,39 @@
             data-barber  their short name
             data-phone   their WhatsApp number. No number to share? Delete it, and their bookings go to Amir
             data-off     their weekly day off: Mon, or Mon Tue. No day off? Delete it
+          The photo stands on a blue panel, so use one with the background removed (.png or .webp), waist up.
 
             <li data-barber="NAME" data-phone="0123456789" data-off="Mon" data-reveal>
-              <img src="./img/PHOTO.jpg" loading="lazy" alt="NAME" />
+              <img src="./img/PHOTO.png" loading="lazy" alt="NAME" />
               <h3>NAME</h3>
               <p data-bm="Paling mahir skin fade dan janggut.">Best at skin fades and beard trims.</p>
               <a href="#book" data-bm="Tempah dengan NAME">Book with NAME</a>
             </li>
         -->
-        <ul class="crew-list"></ul>
+        <ul class="crew-list">
+          <li data-barber="Hazmi" data-phone="60169057907" data-reveal>
+            <img
+              src="./img/hazmi.webp"
+              width="572"
+              height="929"
+              loading="lazy"
+              alt="Hazmi in a cream polo shirt, arms crossed, smiling"
+            />
+            <h3>Hazmi</h3>
+            <a href="#book" data-bm="Tempah dengan Hazmi">Book with Hazmi</a>
+          </li>
+          <li data-barber="Syah" data-phone="601139933955" data-reveal>
+            <img
+              src="./img/syah.webp"
+              width="753"
+              height="960"
+              loading="lazy"
+              alt="Syah in glasses, a white shirt and a black tie, holding a jacket"
+            />
+            <h3>Syah</h3>
+            <a href="#book" data-bm="Tempah dengan Syah">Book with Syah</a>
+          </li>
+        </ul>
       </section>
 
       <!-- REVIEWS: when the rating changes on Google, search this file for "4.7" and "28" and update them -->
@@ -534,6 +558,16 @@
               ><input
                 type="radio"
                 name="service"
+                data-say="a scalp treatment"
+                data-say-bm="rawatan kulit kepala"
+                data-no-style
+              /><span data-bm="Rawatan kulit kepala">Scalp treatment</span
+              ><b>RM50</b></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="service"
                 data-say="a keratin treatment"
                 data-say-bm="rawatan keratin"
                 data-no-style
@@ -646,7 +680,7 @@
           </div>
 
           <h3 data-bm="Buka setiap hari, 3 petang hingga 11 malam">
-            Open every day, 3pm to 11pm
+            Open daily, 3pm to 11pm
           </h3>
           <p class="days-off" id="days-off" hidden></p>
         </div>
