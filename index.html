@@ -102,7 +102,12 @@
   </head>
 
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main" data-bm="Terus ke kandungan">Skip to content</a>
+
+    <!--
+      TWO LANGUAGES: the English is the normal text, and the BM sits beside it in data-bm="...".
+      When you change one, change the other too. No data-bm? Then the English shows in both.
+    -->
 
     <!-- HEADER -->
     <header class="bar">
@@ -123,13 +128,16 @@
         Menu
       </button>
       <nav class="bar-nav" id="menu" aria-label="Main">
-        <a href="#cuts">Cuts</a>
+        <a href="#cuts" data-bm="Gaya">Cuts</a>
         <a href="#barber">Barber</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#prices">Prices</a>
-        <a href="#find-us">Find us</a>
-        <a class="btn btn-white btn-small" href="#prices">Book a slot</a>
+        <a href="#reviews" data-bm="Ulasan">Reviews</a>
+        <a href="#prices" data-bm="Harga">Prices</a>
+        <a href="#find-us" data-bm="Lokasi">Find us</a>
+        <a class="btn btn-white btn-small" href="#prices" data-bm="Tempah slot">Book a slot</a>
       </nav>
+      <button class="lang" id="lang" type="button" hidden>
+        <span>BM</span><span>EN</span>
+      </button>
     </header>
 
     <main id="main">
@@ -153,18 +161,18 @@
             <span class="status-dot"></span>
             <span id="status-text">Open every day, 3pm to 11pm</span>
           </p>
-          <h1>Your underrated <span lang="ms">kedai gunting rambut.</span></h1>
-          <p class="hero-sub">
+          <h1 data-bm="Kedai gunting rambut paling underrated.">Your underrated <span lang="ms">kedai gunting rambut.</span></h1>
+          <p class="hero-sub" data-bm="Potongan kemas, fade cantik. RM20 dewasa, RM10 kanak-kanak. Walk-in je, atau tempah melalui telefon atau WhatsApp.">
             Clean cuts and fresh fades. RM20 for adults, RM10 for kids. Walk in,
             or book by call or WhatsApp.
           </p>
           <div class="actions">
-            <a class="btn btn-white" href="#prices">Book a slot</a>
-            <a class="btn btn-line" href="#find-us">Get directions</a>
+            <a class="btn btn-white" href="#prices" data-bm="Tempah slot">Book a slot</a>
+            <a class="btn btn-line" href="#find-us" data-bm="Tunjuk arah">Get directions</a>
           </div>
           <a class="hero-rating" href="#reviews"
-            ><i class="star" aria-hidden="true"></i> 4.7 from 28 Google
-            reviews</a
+            ><i class="star" aria-hidden="true"></i> <span data-bm="4.7 daripada 28 ulasan Google">4.7 from 28 Google
+            reviews</span></a
           >
         </div>
       </section>
@@ -172,8 +180,8 @@
       <!-- CUTS -->
       <section class="cuts wrap" id="cuts">
         <div class="head" data-reveal>
-          <h2>Point at the one you want</h2>
-          <p>Tap a photo and it goes straight into your booking message.</p>
+          <h2 data-bm="Tunjuk je yang mana nak">Point at the one you want</h2>
+          <p data-bm="Tekan gambar, terus masuk dalam mesej tempahan.">Tap a photo and it goes straight into your booking message.</p>
         </div>
 
         <!--
@@ -194,7 +202,7 @@
                   alt="Layered mullet with length at the back, seen from behind"
               /></span>
               <span class="cut-name">Mullet</span
-              ><span class="cut-ask">Ask for this</span>
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
@@ -208,7 +216,7 @@
                   alt="Mid fade with a textured top and sharp hairline"
               /></span>
               <span class="cut-name">Mid fade</span
-              ><span class="cut-ask">Ask for this</span>
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
@@ -222,7 +230,7 @@
                   alt="Curved line design shaved into the back of the neckline"
               /></span>
               <span class="cut-name">Hair tattoo</span
-              ><span class="cut-ask">Ask for this</span>
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
@@ -236,7 +244,7 @@
                   alt="High fade with a short cropped top, side view"
               /></span>
               <span class="cut-name">High fade</span
-              ><span class="cut-ask">Ask for this</span>
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
@@ -251,7 +259,7 @@
                   alt="Taper fade around the ear and neckline, seen from behind"
               /></span>
               <span class="cut-name">Taper fade</span
-              ><span class="cut-ask">Ask for this</span>
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
           <li class="wide" data-reveal>
@@ -265,7 +273,7 @@
                   alt="Buzz cut"
               /></span>
               <span class="cut-name">Buzz cut</span
-              ><span class="cut-ask">Ask for this</span>
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
         </ul>
@@ -279,13 +287,13 @@
         data-phone="60146167360"
       >
         <div class="barber-copy" data-reveal>
-          <h2>Meet <br />Yusri Amir</h2>
-          <p class="lead">
+          <h2><span data-bm="Kenali">Meet</span> <br />Yusri Amir</h2>
+          <p class="lead" data-bm="Pemilik kedai, dan satu-satunya barber Bandar Tun Razak yang anda perlukan.">
             Owner, and the only Bandar Tun Razak barber you'll ever need.
           </p>
           <ul class="contacts">
             <li>
-              <a href="tel:+60146167360"><span>Call</span> 014-616 7360</a>
+              <a href="tel:+60146167360"><span data-bm="Telefon">Call</span> 014-616 7360</a>
             </li>
             <li>
               <a href="https://wa.me/60146167360" target="_blank" rel="noopener"
@@ -316,8 +324,8 @@
       <!-- CREW: stays hidden until a barber is added here -->
       <section class="crew wrap" id="crew">
         <div class="head" data-reveal>
-          <h2>Meet the crew</h2>
-          <p>Got a favourite? Book them by name.</p>
+          <h2 data-bm="Kenali geng kami">Meet the crew</h2>
+          <p data-bm="Dah ada barber kegemaran? Tempah terus dengan nama.">Got a favourite? Book them by name.</p>
         </div>
         <!--
           TO ADD A BARBER: put their photo in the img folder, copy the block below to just under <ul class="crew-list">
@@ -329,8 +337,8 @@
             <li data-barber="NAME" data-phone="0123456789" data-off="Mon" data-reveal>
               <img src="./img/PHOTO.jpg" loading="lazy" alt="NAME" />
               <h3>NAME</h3>
-              <p>Best at skin fades and beard trims.</p>
-              <a href="#book">Book with NAME</a>
+              <p data-bm="Paling mahir skin fade dan janggut.">Best at skin fades and beard trims.</p>
+              <a href="#book" data-bm="Tempah dengan NAME">Book with NAME</a>
             </li>
         -->
         <ul class="crew-list"></ul>
@@ -345,7 +353,7 @@
         <ul class="quotes">
           <li data-reveal>
             <blockquote>BEST BARBER IN CHERAS</blockquote>
-            <cite>Fikri Bijey, Google review</cite>
+            <cite>Fikri Bijey, <span data-bm="ulasan Google">Google review</span></cite>
           </li>
           <li data-reveal>
             <blockquote>
@@ -354,7 +362,7 @@
               precise. Price is also very reasonable. Definitely will come
               again!
             </blockquote>
-            <cite>Lokman Hakimi, Google review</cite>
+            <cite>Lokman Hakimi, <span data-bm="ulasan Google">Google review</span></cite>
           </li>
           <li data-reveal>
             <blockquote>
@@ -362,26 +370,26 @@
               cutting my hair with this barber since 15yo and now im 21yo. hes
               Never dissappointed me and very chill guy
             </blockquote>
-            <cite>Amir Haiqal, Google review</cite>
+            <cite>Amir Haiqal, <span data-bm="ulasan Google">Google review</span></cite>
           </li>
         </ul>
         <div class="rating" data-reveal>
-          <p class="score"><b>4.7</b> out of 5</p>
+          <p class="score"><b>4.7</b> <span data-bm="daripada 5">out of 5</span></p>
           <p class="stars" style="--score: 4.7" aria-hidden="true"></p>
-          <p>From 28 reviews on Google</p>
+          <p data-bm="Daripada 28 ulasan di Google">From 28 reviews on Google</p>
           <div class="actions">
             <a
               class="btn btn-white"
               href="https://search.google.com/local/reviews?placeid=ChIJ9ZA9PAA1zDEResh-UQnlExU"
               target="_blank"
-              rel="noopener"
+              rel="noopener" data-bm="Baca semua"
               >Read them all</a
             >
             <a
               class="btn btn-line"
               href="https://search.google.com/local/writereview?placeid=ChIJ9ZA9PAA1zDEResh-UQnlExU"
               target="_blank"
-              rel="noopener"
+              rel="noopener" data-bm="Tulis ulasan"
               >Write a review</a
             >
           </div>
@@ -391,14 +399,15 @@
       <!-- PRICES + BOOKING -->
       <section class="prices wrap" id="prices">
         <div class="head" data-reveal>
-          <h2>Pick a cut, pick a time</h2>
-          <p>Affordable haircuts, without compromising on style or quality.</p>
+          <h2 data-bm="Pilih potongan, pilih masa">Pick a cut, pick a time</h2>
+          <p data-bm="Harga mampu milik, gaya dan kualiti tetap terjaga.">Affordable haircuts, without compromising on style or quality.</p>
         </div>
 
         <form class="booking" id="booking">
           <!--
             TO CHANGE A PRICE OR NAME: edit the text in <b> or <span>. The booking message picks it up by itself.
-            data-say is how it reads in the message: "I'd like to book ...". You can leave it out for a new row.
+            data-bm is the name in BM. data-say and data-say-bm are how it reads in the message: "I'd like to book ...",
+            "saya nak tempah ...". You can leave those two out for a new row.
             data-no-style means this one has no haircut style, like a wash.
             The adult and kid prices are also in the hero text and at the top of this file (search for RM20 and RM10).
           -->
@@ -409,50 +418,56 @@
             role="radiogroup"
             aria-labelledby="board-title"
           >
-            <h3 id="board-title">Price list</h3>
+            <h3 id="board-title" data-bm="Senarai harga">Price list</h3>
             <label
               ><input
                 type="radio"
                 name="service"
                 data-say="an adult haircut"
+                data-say-bm="gunting rambut dewasa"
                 checked
-              /><span>Adult</span><b>RM20</b></label
+              /><span data-bm="Dewasa">Adult</span><b>RM20</b></label
             >
             <label
               ><input
                 type="radio"
                 name="service"
                 data-say="a secondary school haircut"
-              /><span>Secondary school</span><b>RM15</b></label
+                data-say-bm="gunting rambut sekolah menengah"
+              /><span data-bm="Sekolah menengah">Secondary school</span><b>RM15</b></label
             >
             <label
               ><input
                 type="radio"
                 name="service"
                 data-say="a primary school haircut"
-              /><span>Primary school</span><b>RM12</b></label
+                data-say-bm="gunting rambut sekolah rendah"
+              /><span data-bm="Sekolah rendah">Primary school</span><b>RM12</b></label
             >
             <label
               ><input
                 type="radio"
                 name="service"
                 data-say="a kid's haircut"
-              /><span>Kid</span><b>RM10</b></label
+                data-say-bm="gunting rambut kanak-kanak"
+              /><span data-bm="Kanak-kanak">Kid</span><b>RM10</b></label
             >
             <label
               ><input
                 type="radio"
                 name="service"
                 data-say="a haircut and wash"
-              /><span>Haircut and wash</span><b>RM25</b></label
+                data-say-bm="gunting dan cuci rambut"
+              /><span data-bm="Gunting dan cuci">Haircut and wash</span><b>RM25</b></label
             >
             <label
               ><input
                 type="radio"
                 name="service"
                 data-say="a wash"
+                data-say-bm="cuci rambut"
                 data-no-style
-              /><span>Wash only</span><b>RM10</b></label
+              /><span data-bm="Cuci sahaja">Wash only</span><b>RM10</b></label
             >
           </div>
 
@@ -464,20 +479,20 @@
                 <div class="who-row" id="who-row"></div>
               </fieldset>
               <fieldset class="days">
-                <legend>Day</legend>
+                <legend data-bm="Hari">Day</legend>
                 <div class="days-row" id="days"></div>
               </fieldset>
               <div class="field">
-                <label for="time">Time</label>
+                <label for="time" data-bm="Masa">Time</label>
                 <select id="time" name="time"></select>
               </div>
               <p class="style-pick" id="style-pick" hidden>
-                <span>Style: <b id="style-name"></b></span>
-                <button type="button" id="style-clear">Remove</button>
+                <span><span data-bm="Gaya:">Style:</span> <b id="style-name"></b></span>
+                <button type="button" id="style-clear" data-bm="Buang">Remove</button>
               </p>
               <div class="message">
                 <p class="message-label" id="message-label">
-                  Your message to <span class="to">Amir</span>
+                  <span data-bm="Mesej anda kepada">Your message to</span> <span class="to">Amir</span>
                 </p>
                 <output
                   class="bubble"
@@ -504,11 +519,11 @@
                   d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
                 />
               </svg>
-              Send on WhatsApp
+              <span data-bm="Hantar di WhatsApp">Send on WhatsApp</span>
             </a>
             <p class="note">
-              Your slot is set once <span class="to">Amir</span> replies. No
-              booking? Just walk in.
+              <span data-bm="Slot anda sah selepas">Your slot is set once</span> <span class="to">Amir</span> <span data-bm="balas. Tak nak tempah? Walk-in je.">replies. No
+              booking? Just walk in.</span>
             </p>
           </div>
         </form>
@@ -517,7 +532,7 @@
       <!-- FIND US -->
       <section class="find" id="find-us">
         <div class="find-copy" data-reveal>
-          <h2>Above 99 Speedmart</h2>
+          <h2 data-bm="Atas 99 Speedmart">Above 99 Speedmart</h2>
           <address>
             16A, Block 3, Jalan Jujur 2,<br />
             Bandar Tun Razak,<br />
@@ -528,7 +543,7 @@
               class="btn btn-white"
               href="https://www.waze.com/en/live-map/directions/my/wilayah-persekutuan-kuala-lumpur/kuala-lumpur/amir-barbershop?place=ChIJ9ZA9PAA1zDEResh-UQnlExU"
               target="_blank"
-              rel="noopener"
+              rel="noopener" data-bm="Buka di Waze"
               >Open in Waze</a
             >
             <a
@@ -540,7 +555,9 @@
             >
           </div>
 
-          <h3>Open every day, 3pm to 11pm</h3>
+          <h3 data-bm="Buka setiap hari, 3 petang hingga 11 malam">
+            Open every day, 3pm to 11pm
+          </h3>
           <p class="days-off" id="days-off" hidden></p>
         </div>
         <div class="find-map">
@@ -565,7 +582,7 @@
         alt="Amir Barbershop"
       />
       <p>
-        &copy; <span id="year">2026</span> Amir Barbershop. Made by
+        &copy; <span id="year">2026</span> Amir Barbershop. <span data-bm="Dibina oleh">Made by</span>
         <a href="https://muhdsyahirk.com" target="_blank" rel="noopener"
           >muhdsyahirk</a
         >.
@@ -574,9 +591,9 @@
 
     <!-- Thumb-reach shortcuts, phones only -->
     <div class="dock" id="dock" inert>
-      <a href="#prices">Book</a>
-      <a href="tel:+60146167360">Call</a>
-      <a href="#find-us">Directions</a>
+      <a href="#prices" data-bm="Tempah">Book</a>
+      <a href="tel:+60146167360" data-bm="Telefon">Call</a>
+      <a href="#find-us" data-bm="Arah">Directions</a>
     </div>
 
     <script src="./script.js"></script>

@@ -193,11 +193,14 @@ h2 {
   z-index: 50;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   height: var(--bar);
   padding-inline: var(--gutter);
   background: var(--ink);
   color: var(--white);
+}
+.bar-logo {
+  margin-right: auto;
 }
 .bar-logo img {
   width: auto;
@@ -233,6 +236,50 @@ h2 {
   border-radius: 6px;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* BM/EN switch: a white block slides under the current language, leaning like the logo */
+.lang {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  width: 88px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 2px solid #55565e;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lang[hidden] {
+  display: none;
+}
+.lang::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 -12px;
+  background: var(--white);
+  transform: skewX(-12deg);
+  transition: transform 0.45s var(--ease);
+}
+:root:not([lang="ms"]) .lang::before {
+  transform: translateX(100%) skewX(-12deg);
+}
+.lang span {
+  position: relative;
+  transition: color 0.25s;
+}
+:root[lang="ms"] .lang span:first-child,
+:root:not([lang="ms"]) .lang span:last-child {
+  color: var(--ink);
+}
+.lang:hover {
+  border-color: var(--white);
 }
 
 /* ---------- HERO ---------- */
@@ -612,6 +659,7 @@ cite {
   cursor: pointer;
 }
 .board b {
+  flex: none;
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   font-weight: 800;
   font-stretch: 118%;
@@ -898,17 +946,11 @@ address {
   }
 }
 
-/* ---------- PHONE ---------- */
-@media (max-width: 820px) {
-  :root {
-    --bar: 62px;
-    --slant: 6vw;
-  }
-  .bar-logo img {
-    height: 33px;
-  }
+/* the links fold into the Menu button a little earlier than the rest, to leave room for the BM/EN switch */
+@media (max-width: 960px) {
   .bar-toggle {
     display: block;
+    order: 1;
   }
   .bar-nav {
     position: absolute;
@@ -932,6 +974,17 @@ address {
   .bar-nav .btn {
     margin: 18px 0 0;
     min-height: 54px;
+  }
+}
+
+/* ---------- PHONE ---------- */
+@media (max-width: 820px) {
+  :root {
+    --bar: 62px;
+    --slant: 6vw;
+  }
+  .bar-logo img {
+    height: 33px;
   }
 
   /* photo on top, copy below */
@@ -1038,6 +1091,22 @@ address {
   }
   .days-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 359px) {
+  .bar {
+    gap: 8px;
+  }
+  .bar-logo img {
+    height: 27px;
+  }
+  .lang {
+    width: 70px;
+    font-size: 0.85rem;
+  }
+  .bar-toggle {
+    padding: 0 10px;
   }
 }
 
