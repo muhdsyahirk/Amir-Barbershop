@@ -88,6 +88,7 @@
       <nav class="bar-nav" id="menu" aria-label="Main">
         <a href="#cuts">Cuts</a>
         <a href="#barber">Barber</a>
+        <a href="#reviews">Reviews</a>
         <a href="#prices">Prices</a>
         <a href="#find-us">Find us</a>
         <a class="btn btn-white btn-small" href="#prices">Book a slot</a>
@@ -124,6 +125,7 @@
             <a class="btn btn-white" href="#prices">Book a slot</a>
             <a class="btn btn-line" href="#find-us">Get directions</a>
           </div>
+          <a class="hero-rating" href="#reviews"><i class="star" aria-hidden="true"></i> 4.7 from 28 Google reviews</a>
         </div>
       </section>
 
@@ -134,39 +136,45 @@
           <p>Tap a photo and it goes straight into your booking message.</p>
         </div>
 
+        <!--
+          TO CHANGE A STYLE NAME: edit the text inside <span class="cut-name">. The booking message picks it up by itself.
+          TO ADD A STYLE: put the photo in the img folder, then copy one whole <li> ... </li> below and change the
+          photo name, the alt (describe the photo) and the cut-name. Any photo is turned black and white by itself.
+          class="wide" takes 2 spaces instead of 1. A row has 4 spaces on computers and 2 on phones, so try to fill it.
+        -->
         <ul class="cuts-grid">
           <li class="wide" data-reveal>
-            <a href="#book" data-style="Mullet">
+            <a href="#book">
               <span class="cut-photo"><img src="./img/cut-mullet.webp" width="960" height="759" loading="lazy" alt="Layered mullet with length at the back, seen from behind" /></span>
               <span class="cut-name">Mullet</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
-            <a href="#book" data-style="Mid fade">
+            <a href="#book">
               <span class="cut-photo"><img src="./img/cut-mid-fade.webp" width="660" height="920" loading="lazy" alt="Mid fade with a textured top and sharp hairline" /></span>
               <span class="cut-name">Mid fade</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
-            <a href="#book" data-style="Hair tattoo">
+            <a href="#book">
               <span class="cut-photo"><img src="./img/cut-hair-tattoo.webp" width="660" height="892" loading="lazy" alt="Curved line design shaved into the back of the neckline" /></span>
               <span class="cut-name">Hair tattoo</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
-            <a href="#book" data-style="High fade">
+            <a href="#book">
               <span class="cut-photo"><img src="./img/cut-high-fade.webp" width="660" height="917" loading="lazy" alt="High fade with a short cropped top, side view" /></span>
               <span class="cut-name">High fade</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
           <li data-reveal>
-            <a href="#book" data-style="Taper fade">
+            <a href="#book">
               <span class="cut-photo"><img style="object-position: 12% 25%" src="./img/cut-taper-fade.webp" width="660" height="835" loading="lazy" alt="Taper fade around the ear and neckline, seen from behind" /></span>
               <span class="cut-name">Taper fade</span><span class="cut-ask">Ask for this</span>
             </a>
           </li>
           <li class="wide" data-reveal>
-            <a href="#book" data-style="High fade with a sharp line-up">
+            <a href="#book">
               <span class="cut-photo"><img src="./img/cut-high-fade-2.webp" width="960" height="759" loading="lazy" alt="Short high fade with a crisp, squared-off hairline" /></span>
               <span class="cut-name">High fade, sharp line-up</span><span class="cut-ask">Ask for this</span>
             </a>
@@ -175,10 +183,10 @@
       </section>
 
       <!-- BARBER -->
-      <section class="barber" id="barber">
+      <section class="barber" id="barber" data-barber="Amir" data-phone="60146167360">
         <div class="barber-copy" data-reveal>
           <h2>Meet <br />Yusri Amir</h2>
-          <p class="lead">The only Bandar Tun Razak barber you'll ever need.</p>
+          <p class="lead">Owner, and the only Bandar Tun Razak barber you'll ever need.</p>
           <ul class="contacts">
             <li><a href="tel:+60146167360"><span>Call</span> 014-616 7360</a></li>
             <li>
@@ -200,6 +208,53 @@
         </div>
       </section>
 
+      <!-- CREW: stays hidden until a barber is added here -->
+      <section class="crew wrap" id="crew">
+        <div class="head" data-reveal>
+          <h2>Meet the crew</h2>
+          <p>Got a favourite? Book them by name.</p>
+        </div>
+        <!--
+          TO ADD A BARBER: put their photo in the img folder, copy the block below to just under <ul class="crew-list">
+          and fill it in. The booking form then lets customers choose them.
+            data-barber  their short name
+            data-phone   their WhatsApp number. No number to share? Delete it, and their bookings go to Amir
+            data-off     their weekly day off: Mon, or Mon Tue. No day off? Delete it
+
+            <li data-barber="NAME" data-phone="0123456789" data-off="Mon" data-reveal>
+              <img src="./img/PHOTO.jpg" loading="lazy" alt="NAME" />
+              <h3>NAME</h3>
+              <p>Best at skin fades and beard trims.</p>
+              <a href="#book">Book with NAME</a>
+            </li>
+        -->
+        <ul class="crew-list">
+        </ul>
+      </section>
+
+      <!-- REVIEWS: when the rating changes on Google, search this file for "4.7" and "28" and update them -->
+      <section class="reviews" id="reviews">
+        <!--
+          TO ADD A REVIEW: copy a real one from Google, word for word, into a new <li> ... </li> like the one below.
+          The first one is shown huge, so keep that one short. The rest are normal size.
+        -->
+        <ul class="quotes">
+          <li data-reveal>
+            <blockquote>BEST BARBER IN CHERAS</blockquote>
+            <cite>Fikri Bijey, Google review</cite>
+          </li>
+        </ul>
+        <div class="rating" data-reveal>
+          <p class="score"><b>4.7</b> out of 5</p>
+          <p class="stars" style="--score: 4.7" aria-hidden="true"></p>
+          <p>From 28 reviews on Google</p>
+          <div class="actions">
+            <a class="btn btn-white" href="https://search.google.com/local/reviews?placeid=ChIJ9ZA9PAA1zDEResh-UQnlExU" target="_blank" rel="noopener">Read them all</a>
+            <a class="btn btn-line" href="https://search.google.com/local/writereview?placeid=ChIJ9ZA9PAA1zDEResh-UQnlExU" target="_blank" rel="noopener">Write a review</a>
+          </div>
+        </div>
+      </section>
+
       <!-- PRICES + BOOKING -->
       <section class="prices wrap" id="prices">
         <div class="head" data-reveal>
@@ -208,19 +263,29 @@
         </div>
 
         <form class="booking" id="booking">
+          <!--
+            TO CHANGE A PRICE OR NAME: edit the text in <b> or <span>. The booking message picks it up by itself.
+            data-say is how it reads in the message: "I'd like to book ...". You can leave it out for a new row.
+            data-no-style means this one has no haircut style, like a wash.
+            The adult and kid prices are also in the hero text and at the top of this file (search for RM20 and RM10).
+          -->
           <div class="board" id="board" data-reveal role="radiogroup" aria-labelledby="board-title">
             <h3 id="board-title">Price list</h3>
-            <label><input type="radio" name="service" value="Adult" data-price="20" data-say="an adult haircut" checked /><span>Adult</span><b>RM20</b></label>
-            <label><input type="radio" name="service" value="Secondary school" data-price="15" data-say="a secondary school haircut" /><span>Secondary school</span><b>RM15</b></label>
-            <label><input type="radio" name="service" value="Primary school" data-price="12" data-say="a primary school haircut" /><span>Primary school</span><b>RM12</b></label>
-            <label><input type="radio" name="service" value="Kid" data-price="10" data-say="a kid's haircut" /><span>Kid</span><b>RM10</b></label>
-            <label><input type="radio" name="service" value="Haircut and wash" data-price="25" data-say="a haircut and wash" /><span>Haircut and wash</span><b>RM25</b></label>
-            <label><input type="radio" name="service" value="Wash" data-price="10" data-say="a wash" /><span>Wash only</span><b>RM10</b></label>
+            <label><input type="radio" name="service" data-say="an adult haircut" checked /><span>Adult</span><b>RM20</b></label>
+            <label><input type="radio" name="service" data-say="a secondary school haircut" /><span>Secondary school</span><b>RM15</b></label>
+            <label><input type="radio" name="service" data-say="a primary school haircut" /><span>Primary school</span><b>RM12</b></label>
+            <label><input type="radio" name="service" data-say="a kid's haircut" /><span>Kid</span><b>RM10</b></label>
+            <label><input type="radio" name="service" data-say="a haircut and wash" /><span>Haircut and wash</span><b>RM25</b></label>
+            <label><input type="radio" name="service" data-say="a wash" data-no-style /><span>Wash only</span><b>RM10</b></label>
           </div>
 
           <div class="slot" id="book">
             <!-- Days and times are filled in by script.js; without it, the WhatsApp button still works -->
             <div id="slot-fields" hidden>
+              <fieldset class="who" id="who" hidden>
+                <legend>Barber</legend>
+                <div class="who-row" id="who-row"></div>
+              </fieldset>
               <fieldset class="days">
                 <legend>Day</legend>
                 <div class="days-row" id="days"></div>
@@ -234,7 +299,7 @@
                 <button type="button" id="style-clear">Remove</button>
               </p>
               <div class="message">
-                <p class="message-label" id="message-label">Your message to Amir</p>
+                <p class="message-label" id="message-label">Your message to <span class="to">Amir</span></p>
                 <output class="bubble" id="message" aria-labelledby="message-label"></output>
               </div>
             </div>
@@ -248,7 +313,7 @@
               <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
               Send on WhatsApp
             </a>
-            <p class="note">Your slot is set once Amir replies. No booking? Just walk in.</p>
+            <p class="note">Your slot is set once <span class="to">Amir</span> replies. No booking? Just walk in.</p>
           </div>
         </form>
       </section>

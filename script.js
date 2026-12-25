@@ -1,8 +1,8 @@
 // ---------- SHOP DETAILS ----------
 // Hours are in minutes after midnight. If they change, also update the hours written in index.html
-// (search for "3pm" and "15:00"). Prices live in index.html (data-price + the visible RM).
+// (search for "3pm" and "15:00"). Prices, styles, barbers and reviews live in index.html, with notes on how to edit them.
 // Closed for a day? Add the date to days-off.txt, nothing to change here.
-const PHONE = "60146167360";
+const PHONE = "60146167360"; // the shop: gets every booking that is not for a barber with their own number
 const OPENS = 15 * 60; // 3pm
 const CLOSES = 23 * 60; // 11pm
 const LAST_SLOT = CLOSES - 30; // last bookable time
@@ -106,6 +106,44 @@ const form = $("booking");
 const timeSelect = $("time");
 let pickedStyle = "";
 
+// Everyone with data-barber in index.html, the owner first
+const barbers = [...document.querySelectorAll("[data-barber]")].map((el) => ({
+  name: el.dataset.barber,
+  phone: (el.dataset.phone ?? "").replace(/\D/g, "").replace(/^0/, "60"), // 012-345 6789 -> 60123456789
+  off: (el.dataset.off ?? "").toLowerCase(), // "mon tue"
+  photo: el.querySelector("img")?.getAttribute("src"),
+}));
+const owner = barbers[0];
+const pickedBarber = () => barbers.find(({ name }) => name === form.elements.barber?.value); // undefined: anyone
+
+// One choice in the form: a radio button with something visible beside it
+function choice(group, value, className, ...content) {
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = group;
+  input.value = value;
+  const label = document.createElement("label");
+  label.className = className;
+  label.append(input, ...content);
+  return label;
+}
+
+function buildBarbers() {
+  if (barbers.length < 2) return; // only the owner: nothing to choose
+  const anyone = choice("barber", "", "who-pick", "Anyone free");
+  anyone.querySelector("input").checked = true;
+  $("who-row").replaceChildren(
+    anyone,
+    ...barbers.map(({ name, photo }) => {
+      const face = document.createElement("img");
+      face.alt = "";
+      if (photo) face.src = photo;
+      return choice("barber", name, "who-pick", face, name);
+    }),
+  );
+  $("who").hidden = false;
+}
+
 // First slot still bookable on a given day (today needs a little notice)
 const firstSlot = (isToday, now) =>
   isToday ? Math.max(OPENS, Math.ceil((minutesOf(now) + 15) / 30) * 30) : OPENS;
@@ -115,29 +153,24 @@ function buildDays() {
   const skipToday = firstSlot(true, now) > LAST_SLOT ? 1 : 0;
   const keep = form.elements.day?.value; // a day the visitor already picked
 
-  // the next 7 days the shop is open
+  // the next 7 days when the shop is open and the chosen barber works
+  const away = pickedBarber()?.off ?? "";
+  const works = (date) => !isOff(date) && !away.includes(DAYS[date.getUTCDay()].toLowerCase());
   const offsets = [];
-  for (let n = skipToday; offsets.length < 7; n++) if (!isOff(addDays(now, n))) offsets.push(n);
+  for (let n = skipToday; offsets.length < 7 && n < 90; n++) if (works(addDays(now, n))) offsets.push(n);
 
   $("days").replaceChildren(
     ...offsets.map((offset) => {
       const date = addDays(now, offset);
       const short = shortDate(date);
 
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = "day";
-      input.value = offset === 0 ? `today (${short})` : short;
-      input.setAttribute("aria-label", offset === 0 ? `Today, ${short}` : short);
-
-      const label = document.createElement("label");
-      label.className = "day";
       const name = document.createElement("span");
       name.textContent = offset === 0 ? "Today" : DAYS[date.getUTCDay()];
       const number = document.createElement("b");
       number.textContent = date.getUTCDate();
-      label.append(input, name, number);
-      return label;
+      const day = choice("day", offset === 0 ? `today (${short})` : short, "day", name, number);
+      day.querySelector("input").setAttribute("aria-label", offset === 0 ? `Today, ${short}` : short);
+      return day;
     }),
   );
   const days = [...$("days").querySelectorAll("input")];
@@ -166,22 +199,33 @@ function movePick() {
 
 function updateMessage() {
   const service = form.querySelector("[name=service]:checked");
-  const style = service.value === "Wash" ? "" : pickedStyle; // a wash has no style
+  const row = service.closest("label");
+  const name = row.querySelector("span").textContent.toLowerCase();
+  const what = service.dataset.say || `${/^[aeiou]/.test(name) ? "an" : "a"} ${name}`; // "a beard trim"
+  const style = "noStyle" in service.dataset ? "" : pickedStyle; // a wash has no style
+
+  // A barber with their own number gets the message; for anyone else it goes to the owner
+  const barber = pickedBarber();
+  const to = barber?.phone ? barber : { ...owner, phone: PHONE };
+  let withWho = "";
+  if (barber) withWho = barber.name === to.name ? " with you" : ` with ${barber.name}`;
+  else if (barbers.length > 1) withWho = " with whoever is free";
 
   $("style-pick").hidden = !style;
   $("style-name").textContent = style;
 
   const message =
-    `Hi Amir, I'd like to book ${service.dataset.say} (RM${service.dataset.price}) ` +
+    `Hi ${to.name}, I'd like to book ${what} (${row.querySelector("b").textContent})${withWho} ` +
     `for ${form.elements.day.value} at ${timeSelect.value}.` +
     (style ? ` Style: ${style.toLowerCase()}.` : "") +
     " Is that time free?";
 
+  document.querySelectorAll(".to").forEach((el) => (el.textContent = to.name));
+  $("send").href = `https://wa.me/${to.phone}?text=${encodeURIComponent(message)}`;
   movePick();
   if ($("message").textContent === message) return;
   $("message").textContent = message;
   if (!calm.matches) $("message").animate({ transform: ["scale(0.97)", "scale(1.015)", "none"] }, 280);
-  $("send").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
 }
 
 function refresh() {
@@ -190,6 +234,7 @@ function refresh() {
   buildTimes();
   updateMessage();
 }
+buildBarbers();
 refresh();
 loadDaysOff();
 $("slot-fields").hidden = false;
@@ -199,7 +244,8 @@ const rowSizes = new ResizeObserver(movePick); // text size or screen width chan
 [...board.children].forEach((el) => el !== pick && rowSizes.observe(el));
 
 form.addEventListener("change", (event) => {
-  if (event.target.name === "day") buildTimes();
+  if (event.target.name === "barber") buildDays(); // they may have a different day off
+  if (["barber", "day"].includes(event.target.name)) buildTimes();
   updateMessage();
 });
 form.addEventListener("submit", (event) => event.preventDefault());
@@ -211,11 +257,19 @@ $("style-clear").addEventListener("click", () => {
 });
 
 // "Ask for this" on a photo: carry the style into the message, then the link scrolls to the form
-document.querySelectorAll("[data-style]").forEach((link) => {
+document.querySelectorAll(".cuts-grid a").forEach((link) => {
   link.addEventListener("click", () => {
-    pickedStyle = link.dataset.style;
-    if (form.elements.service.value === "Wash") form.elements.service.value = "Adult";
+    pickedStyle = link.querySelector(".cut-name").textContent.trim();
+    if (form.querySelector("[name=service]:checked[data-no-style]")) form.querySelector("[name=service]").checked = true;
     updateMessage();
+  });
+});
+
+// "Book with ..." on a barber: choose them, then the link scrolls to the form
+document.querySelectorAll(".crew-list a").forEach((link) => {
+  link.addEventListener("click", () => {
+    form.elements.barber.value = link.closest("[data-barber]").dataset.barber;
+    refresh();
   });
 });
 
