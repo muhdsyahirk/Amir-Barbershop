@@ -413,7 +413,7 @@ h1 {
   height: clamp(300px, 34vw, 460px);
   object-fit: cover;
   object-position: 50% 25%;
-  filter: grayscale(1); /* new photos match the others without editing */
+  /* want them black and white again? add this line: filter: grayscale(1); */
   transition: transform 0.6s var(--ease);
 }
 .cut-name {
@@ -1082,6 +1082,9 @@ address {
   }
   .cut-ask {
     font-size: 0.94rem;
+  }
+  .cuts-grid li:not(.wide) .cut-name {
+    width: 100%; /* "Ask for this" always goes under the name, long or short */
   }
   .crew-list {
     gap: 32px 12px;

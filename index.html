@@ -67,7 +67,7 @@
         "url": "https://muhdsyahirk.github.io/Amir-Barbershop/",
         "image": "https://muhdsyahirk.github.io/Amir-Barbershop/img/share.jpg",
         "telephone": "+60146167360",
-        "priceRange": "RM10 - RM25",
+        "priceRange": "RM10 - RM150",
         "currenciesAccepted": "MYR",
         "address": {
           "@type": "PostalAddress",
@@ -151,7 +151,7 @@
               width="1000"
               height="1099"
               fetchpriority="high"
-              alt="Inside the shop: two black barber chairs facing tall framed mirrors on a wooden floor"
+              alt="Inside the shop: black barber chairs and tall framed mirrors on a wooden floor"
             />
           </picture>
         </div>
@@ -187,21 +187,23 @@
         <!--
           TO CHANGE A STYLE NAME: edit the text inside <span class="cut-name">. The booking message picks it up by itself.
           TO ADD A STYLE: put the photo in the img folder, then copy one whole <li> ... </li> below and change the
-          photo name, the alt (describe the photo) and the cut-name. Any photo is turned black and white by itself.
+          photo name, the alt (describe the photo) and the cut-name.
           class="wide" takes 2 spaces instead of 1. A row has 4 spaces on computers and 2 on phones, so try to fill it.
+          data-service="perm" or "kid" also picks that price when the photo is tapped. Other photos are a normal haircut.
         -->
         <ul class="cuts-grid">
           <li class="wide" data-reveal>
-            <a href="#book">
+            <a href="#book" data-service="perm">
               <span class="cut-photo"
                 ><img
-                  src="./img/cut-mullet.webp"
-                  width="960"
-                  height="759"
+                  style="object-position: 50% 62%"
+                  src="./img/cut-perm.jpeg"
+                  width="810"
+                  height="1080"
                   loading="lazy"
-                  alt="Layered mullet with length at the back, seen from behind"
+                  alt="Curly perm with a faded side, a barber working in the background"
               /></span>
-              <span class="cut-name">Mullet</span
+              <span class="cut-name">Perm</span
               ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
@@ -209,11 +211,39 @@
             <a href="#book">
               <span class="cut-photo"
                 ><img
-                  src="./img/cut-mid-fade.webp"
-                  width="660"
-                  height="920"
+                  src="./img/cut-burst.jpeg"
+                  width="810"
+                  height="1080"
                   loading="lazy"
-                  alt="Mid fade with a textured top and sharp hairline"
+                  alt="Burst fade with a sharp hairline and longer textured top, side view"
+              /></span>
+              <span class="cut-name">Burst</span
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="#book">
+              <span class="cut-photo"
+                ><img
+                  src="./img/cut-low-mullet.jpeg"
+                  width="810"
+                  height="1080"
+                  loading="lazy"
+                  alt="Low mullet with wavy hair kept longer at the back, side view"
+              /></span>
+              <span class="cut-name">Low mullet</span
+              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="#book">
+              <span class="cut-photo"
+                ><img
+                  src="./img/cut-mid-fade.jpeg"
+                  width="810"
+                  height="1080"
+                  loading="lazy"
+                  alt="Mid fade with a wavy textured top and fringe"
               /></span>
               <span class="cut-name">Mid fade</span
               ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
@@ -223,25 +253,11 @@
             <a href="#book">
               <span class="cut-photo"
                 ><img
-                  src="./img/cut-hair-tattoo.webp"
-                  width="660"
-                  height="892"
+                  src="./img/cut-high-fade.jpeg"
+                  width="810"
+                  height="1080"
                   loading="lazy"
-                  alt="Curved line design shaved into the back of the neckline"
-              /></span>
-              <span class="cut-name">Hair tattoo</span
-              ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
-            </a>
-          </li>
-          <li data-reveal>
-            <a href="#book">
-              <span class="cut-photo"
-                ><img
-                  src="./img/cut-high-fade.webp"
-                  width="660"
-                  height="917"
-                  loading="lazy"
-                  alt="High fade with a short cropped top, side view"
+                  alt="High fade with a short spiky top, seen from the side and back"
               /></span>
               <span class="cut-name">High fade</span
               ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
@@ -251,10 +267,9 @@
             <a href="#book">
               <span class="cut-photo"
                 ><img
-                  style="object-position: 12% 25%"
-                  src="./img/cut-taper-fade.webp"
-                  width="660"
-                  height="835"
+                  src="./img/cut-taper-fade.jpeg"
+                  width="810"
+                  height="1080"
                   loading="lazy"
                   alt="Taper fade around the ear and neckline, seen from behind"
               /></span>
@@ -262,17 +277,17 @@
               ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
-          <li class="wide" data-reveal>
-            <a href="#book">
+          <li data-reveal>
+            <a href="#book" data-service="kid">
               <span class="cut-photo"
                 ><img
-                  src="./img/cut-high-fade-2.webp"
-                  width="960"
-                  height="759"
+                  src="./img/cut-fade-kid.jpeg"
+                  width="810"
+                  height="1080"
                   loading="lazy"
-                  alt="Buzz cut"
+                  alt="Kid's fade with the top combed over to the side"
               /></span>
-              <span class="cut-name">Buzz cut</span
+              <span class="cut-name">Fade kid</span
               ><span class="cut-ask" data-bm="Nak yang ni">Ask for this</span>
             </a>
           </li>
@@ -408,7 +423,8 @@
             TO CHANGE A PRICE OR NAME: edit the text in <b> or <span>. The booking message picks it up by itself.
             data-bm is the name in BM. data-say and data-say-bm are how it reads in the message: "I'd like to book ...",
             "saya nak tempah ...". You can leave those two out for a new row.
-            data-no-style means this one has no haircut style, like a wash.
+            data-no-style means this one has no haircut style, like a wash or a perm.
+            The cheapest and highest price are also at the top of this file (search for priceRange).
             The adult and kid prices are also in the hero text and at the top of this file (search for RM20 and RM10).
           -->
           <div
@@ -448,6 +464,7 @@
               ><input
                 type="radio"
                 name="service"
+                id="kid"
                 data-say="a kid's haircut"
                 data-say-bm="gunting rambut kanak-kanak"
               /><span data-bm="Kanak-kanak">Kid</span><b>RM10</b></label
@@ -468,6 +485,25 @@
                 data-say-bm="cuci rambut"
                 data-no-style
               /><span data-bm="Cuci sahaja">Wash only</span><b>RM10</b></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="service"
+                data-say="a keratin treatment"
+                data-say-bm="rawatan keratin"
+                data-no-style
+              /><span data-bm="Rawatan keratin">Keratin treatment</span><b>RM150</b></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="service"
+                id="perm"
+                data-say="a hair perm"
+                data-say-bm="perm rambut"
+                data-no-style
+              /><span data-bm="Perm rambut">Hair perm</span><b>RM130</b></label
             >
           </div>
 

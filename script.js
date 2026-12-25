@@ -261,7 +261,7 @@ function updateMessage() {
   const row = service.closest("label");
   const name = row.querySelector("span").textContent.trim().toLowerCase();
   const what = service.dataset[lang === "bm" ? "sayBm" : "say"] || words().service(name);
-  const style = "noStyle" in service.dataset ? "" : pickedStyle; // a wash has no style
+  const style = "noStyle" in service.dataset ? "" : pickedStyle; // a wash or a perm has no style
 
   // A barber with their own number gets the message; for anyone else it goes to the owner
   const barber = pickedBarber();
@@ -351,10 +351,17 @@ $("style-clear").addEventListener("click", () => {
 });
 
 // "Ask for this" on a photo: carry the style into the message, then the link scrolls to the form
+let photoPickedPrice = false; // true while the price was chosen by tapping a photo, not by the visitor
+form.addEventListener("change", (event) => event.target.name === "service" && (photoPickedPrice = false));
+
 document.querySelectorAll(".cuts-grid a").forEach((link) => {
   link.addEventListener("click", () => {
-    pickedStyle = link.querySelector(".cut-name").textContent.trim();
-    if (form.querySelector("[name=service]:checked[data-no-style]")) form.querySelector("[name=service]").checked = true;
+    const own = $(link.dataset.service); // the perm and kid photos have their own price
+    const current = form.querySelector("[name=service]:checked");
+    if (own) own.checked = true;
+    else if (photoPickedPrice || "noStyle" in current.dataset) form.querySelector("[name=service]").checked = true;
+    photoPickedPrice = Boolean(own);
+    pickedStyle = own && "noStyle" in own.dataset ? "" : link.querySelector(".cut-name").textContent.trim();
     updateMessage();
   });
 });
