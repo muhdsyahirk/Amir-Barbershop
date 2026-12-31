@@ -1,1 +1,1 @@
-https://muhdsyahirk.github.io/Amir-Barbershop/
+https://amir-barbershop.com/
