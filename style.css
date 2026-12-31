@@ -904,22 +904,137 @@ address {
 
 /* ---------- FOOTER ---------- */
 .foot {
+  padding: clamp(56px, 7vw, 88px) var(--gutter) 28px;
+  background: var(--ink);
+  color: #c6c8d1;
+}
+.foot a {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+.foot a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: 44px clamp(28px, 4vw, 64px);
+}
+.foot-logo {
+  display: inline-block;
+}
+.foot-logo img {
+  width: auto;
+  height: 48px;
+}
+.foot-brand p {
+  max-width: 22ch;
+  margin-top: 22px;
+  color: var(--white);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.foot .social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px 0 14px;
+  border: 2px solid #3d3e47;
+  border-radius: 6px;
+  font-weight: 700;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.foot .social a:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+/* small labels, each with a red tick that leans like the logo */
+.foot h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: #9a9caa;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.foot h2::before {
+  content: "";
+  width: 1.1em;
+  height: 0.7em; /* as tall as Archivo's capital letters, sitting on the same line */
+  background: var(--red);
+  transform: skewX(-24deg);
+}
+.foot address {
+  margin: 0 0 10px;
+  color: var(--white);
+  font-size: 1rem;
+  font-style: normal;
+}
+.foot .foot-more {
+  display: inline-block;
+  margin-top: 6px;
+  padding-block: 6px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.foot-col ul {
+  display: grid;
+  gap: 2px;
+}
+.foot-col li a {
+  display: inline-block;
+  padding-block: 6px;
+}
+.foot-contact li a {
+  padding-block: 5px;
+}
+.foot-contact span {
+  display: block;
+  color: #9a9caa;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.foot-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 36px var(--gutter);
-  background: var(--ink);
-  color: #c6c8d1;
+  gap: 8px 24px;
+  margin-top: clamp(48px, 6vw, 72px);
+  padding-top: 18px;
+  border-top: 1px solid #2a2b33;
+  font-size: 0.92rem;
 }
-.foot img {
-  width: auto;
-  height: 42px;
-}
-.foot a {
-  color: var(--white);
-  font-weight: 700;
+.foot-bottom a {
+  display: inline-block;
+  padding-block: 10px;
 }
 
 /* ---------- PHONE DOCK ---------- */
@@ -951,6 +1066,12 @@ address {
   }
   .find-map iframe {
     height: 100%;
+  }
+  .foot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .foot-brand {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1056,6 +1177,13 @@ address {
 
   .foot {
     padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+  .foot-visit {
+    grid-column: 1 / -1;
   }
   .dock {
     position: fixed;
